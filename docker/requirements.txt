@@ -1,0 +1,17 @@
+docker
+openai
+datasets
+filelock
+tiktoken
+swebench
+tree_sitter
+tree_sitter_python
+python-lsp-server[all]
+python-lsp-jsonrpc
+networkx
+scipy
+scikit-learn
+langchain-community
+transformers
+jsonschema
+sentence-transformers

@@ -1,0 +1,25 @@
+[project]
+name = "autoswe"
+version = "0.0.5"
+description = "LLM-powered Software Engineering Tool"
+authors = [
+  {name = "Jialin Song", email = "jialins@nvidia.com" },
+  {name = "Atefeh Sohrabizadeh", email = "asohrabizade@nvidia.com" }
+]
+
+requires-python = ">=3.11"
+dependencies = [
+    'docker',
+    'openai',
+    'datasets',
+    'filelock',
+    'tiktoken',
+    'tree_sitter',
+    'tree_sitter_python',
+    'python-lsp-server[all]',
+    'python-lsp-jsonrpc',
+    'networkx',
+    'langchain-community',
+    'transformers',
+    'jsonschema',
+]

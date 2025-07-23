@@ -1,0 +1,300 @@
+{"instance_id": "astropy__astropy-12907", "content_map": {"astropy/astropy/modeling/separable.py": {"classes": {}, "functions": ["_cstack"]}}}
+{"instance_id": "astropy__astropy-14182", "content_map": {"astropy/astropy/io/ascii/rst.py": {"classes": {"RST": "ALL", "SimpleRSTData": "ALL"}, "functions": []}}}
+{"instance_id": "astropy__astropy-14365", "content_map": {"astropy/astropy/io/ascii/qdp.py": {"classes": {}, "functions": ["_line_type", "_get_tables_from_qdp_file"]}}}
+{"instance_id": "astropy__astropy-14995", "content_map": {"astropy/astropy/nddata/mixins/ndarithmetic.py": {"classes": {"NDArithmeticMixin": {"methods": ["_arithmetic_mask"]}}, "functions": []}}}
+{"instance_id": "astropy__astropy-6938", "content_map": {"astropy/astropy/io/fits/fitsrec.py": {"classes": {"FITS_rec": {"methods": ["_scale_back_ascii"]}}, "functions": []}}}
+{"instance_id": "astropy__astropy-7746", "content_map": {"astropy/astropy/wcs/wcs.py": {"classes": {"WCS": {"methods": ["_array_converter"]}}, "functions": []}}}
+{"instance_id": "django__django-10914", "content_map": {"django/django/conf/global_settings.py": "ALL"}}
+{"instance_id": "django__django-10924", "content_map": {"django/django/db/models/fields/__init__.py": {"classes": {"FilePathField": {"methods": ["formfield"]}}, "functions": []}}}
+{"instance_id": "django__django-11001", "content_map": {"django/django/db/models/sql/compiler.py": {"classes": {"SQLCompiler": {"methods": ["__init__"]}}, "functions": []}}}
+{"instance_id": "django__django-11019", "content_map": {"django/django/forms/widgets.py": "ALL"}}
+{"instance_id": "django__django-11039", "content_map": {"django/django/core/management/commands/sqlmigrate.py": {"classes": {"Command": {"methods": ["handle"]}}, "functions": []}}}
+{"instance_id": "django__django-11049", "content_map": {"django/django/db/models/fields/__init__.py": {"classes": {"DurationField": "ALL"}, "functions": []}}}
+{"instance_id": "django__django-11099", "content_map": {"django/django/contrib/auth/validators.py": {"classes": {"ASCIIUsernameValidator": "ALL", "UnicodeUsernameValidator": "ALL"}, "functions": []}}}
+{"instance_id": "django__django-11133", "content_map": {"django/django/http/response.py": {"classes": {"HttpResponseBase": {"methods": ["make_bytes"]}}, "functions": []}}}
+{"instance_id": "django__django-11179", "content_map": {"django/django/db/models/deletion.py": {"classes": {"Collector": {"methods": ["delete"]}}, "functions": []}}}
+{"instance_id": "django__django-11283", "content_map": {"django/django/contrib/auth/migrations/0011_update_proxy_permissions.py": "ALL"}}
+{"instance_id": "django__django-11422", "content_map": {"django/django/utils/autoreload.py": {"classes": {}, "functions": ["iter_modules_and_files"]}}}
+{"instance_id": "django__django-11564", "content_map": {"django/django/conf/__init__.py": "ALL"}}
+{"instance_id": "django__django-11583", "content_map": {"django/django/utils/autoreload.py": {"classes": {}, "functions": ["iter_modules_and_files"]}}}
+{"instance_id": "django__django-11620", "content_map": {"django/django/views/debug.py": "ALL"}}
+{"instance_id": "django__django-11630", "content_map": {"django/django/core/checks/model_checks.py": "ALL"}}
+{"instance_id": "django__django-11742", "content_map": {"django/django/db/models/fields/__init__.py": {"classes": {"Field": {"methods": ["_check_choices"]}}, "functions": []}}}
+{"instance_id": "django__django-11797", "content_map": {"django/django/db/models/lookups.py": {"classes": {"Exact": {"methods": ["process_rhs"]}}, "functions": []}}}
+{"instance_id": "django__django-11815", "content_map": {"django/django/db/migrations/serializer.py": {"classes": {"EnumSerializer": {"methods": ["serialize"]}}, "functions": []}}}
+{"instance_id": "django__django-11848", "content_map": {"django/django/utils/http.py": {"classes": {}, "functions": ["parse_http_date"]}}}
+{"instance_id": "django__django-11905", "content_map": {"django/django/db/models/lookups.py": "ALL"}}
+{"instance_id": "django__django-11910", "content_map": {"django/django/db/migrations/autodetector.py": {"classes": {"MigrationAutodetector": {"methods": ["generate_altered_fields"]}}, "functions": []}}}
+{"instance_id": "django__django-11964", "content_map": {"django/django/db/models/enums.py": {"classes": {"Choices": "ALL"}, "functions": []}}}
+{"instance_id": "django__django-11999", "content_map": {"django/django/db/models/fields/__init__.py": {"classes": {"Field": {"methods": ["contribute_to_class"]}}, "functions": []}}}
+{"instance_id": "django__django-12113", "content_map": {"django/django/db/backends/sqlite3/creation.py": {"classes": {"DatabaseCreation": {"methods": ["test_db_signature"]}}, "functions": []}}}
+{"instance_id": "django__django-12125", "content_map": {"django/django/db/migrations/serializer.py": {"classes": {"TypeSerializer": {"methods": ["serialize"]}}, "functions": []}}}
+{"instance_id": "django__django-12184", "content_map": {"django/django/urls/resolvers.py": {"classes": {"RegexPattern": {"methods": ["match"]}}, "functions": []}}}
+{"instance_id": "django__django-12284", "content_map": {"django/django/db/models/fields/__init__.py": {"classes": {"Field": {"methods": ["contribute_to_class"]}}, "functions": []}}}
+{"instance_id": "django__django-12286", "content_map": {"django/django/core/checks/translation.py": "ALL"}}
+{"instance_id": "django__django-12308", "content_map": {"django/django/contrib/admin/utils.py": {"classes": {}, "functions": ["display_for_field"]}}}
+{"instance_id": "django__django-12453", "content_map": {"django/django/db/backends/base/creation.py": "ALL"}}
+{"instance_id": "django__django-12470", "content_map": {"django/django/db/models/sql/compiler.py": {"classes": {"SQLCompiler": {"methods": ["find_ordering_name"]}}, "functions": []}}}
+{"instance_id": "django__django-12497", "content_map": {"django/django/db/models/fields/related.py": {"classes": {"ManyToManyField": {"methods": ["_check_relationship_model"]}}, "functions": []}}}
+{"instance_id": "django__django-12589", "content_map": {"django/django/db/models/sql/query.py": {"classes": {"Query": {"methods": ["set_group_by"]}}, "functions": []}}}
+{"instance_id": "django__django-12700", "content_map": {"django/django/views/debug.py": {"classes": {"SafeExceptionReporterFilter": {"methods": ["cleanse_setting"]}}, "functions": []}}}
+{"instance_id": "django__django-12708", "content_map": {"django/django/db/backends/base/schema.py": {"classes": {"BaseDatabaseSchemaEditor": {"methods": ["alter_index_together"]}}, "functions": []}}}
+{"instance_id": "django__django-12747", "content_map": {"django/django/db/models/deletion.py": {"classes": {"Collector": {"methods": ["delete"]}}, "functions": []}}}
+{"instance_id": "django__django-12856", "content_map": {"django/django/db/models/base.py": {"classes": {"Model": {"methods": ["_check_constraints"]}}, "functions": []}}}
+{"instance_id": "django__django-12908", "content_map": {"django/django/db/models/query.py": {"classes": {"QuerySet": {"methods": ["distinct"]}}, "functions": []}}}
+{"instance_id": "django__django-12915", "content_map": {"django/django/contrib/staticfiles/handlers.py": "ALL"}}
+{"instance_id": "django__django-12983", "content_map": {"django/django/utils/text.py": {"classes": {}, "functions": ["slugify"]}}}
+{"instance_id": "django__django-13028", "content_map": {"django/django/db/models/sql/query.py": {"classes": {"Query": {"methods": ["check_filterable"]}}, "functions": []}}}
+{"instance_id": "django__django-13033", "content_map": {"django/django/db/models/sql/compiler.py": {"classes": {"SQLCompiler": {"methods": ["find_ordering_name"]}}, "functions": []}}}
+{"instance_id": "django__django-13158", "content_map": {"django/django/db/models/sql/query.py": {"classes": {"Query": {"methods": ["clone", "set_empty"]}}, "functions": []}}}
+{"instance_id": "django__django-13220", "content_map": {"django/django/core/exceptions.py": "ALL"}}
+{"instance_id": "django__django-13230", "content_map": {"django/django/contrib/syndication/views.py": {"classes": {"Feed": {"methods": ["get_feed"]}}, "functions": []}}}
+{"instance_id": "django__django-13265", "content_map": {"django/django/db/migrations/autodetector.py": {"classes": {"MigrationAutodetector": {"methods": ["_detect_changes", "generate_created_models"]}}, "functions": []}}}
+{"instance_id": "django__django-13315", "content_map": {"django/django/forms/models.py": {"classes": {}, "functions": ["apply_limit_choices_to_to_formfield"]}}}
+{"instance_id": "django__django-13321", "content_map": {"django/django/contrib/sessions/backends/base.py": {"classes": {"SessionBase": {"methods": ["decode"]}}, "functions": []}}}
+{"instance_id": "django__django-13401", "content_map": {"django/django/db/models/fields/__init__.py": {"classes": {"Field": {"methods": ["__eq__", "__lt__", "__hash__"]}}, "functions": []}}}
+{"instance_id": "django__django-13447", "content_map": {"django/django/contrib/admin/sites.py": {"classes": {"AdminSite": {"methods": ["_build_app_dict"]}}, "functions": []}}}
+{"instance_id": "django__django-13448", "content_map": {"django/django/db/backends/base/creation.py": {"classes": {"BaseDatabaseCreation": {"methods": ["create_test_db"]}}, "functions": []}}}
+{"instance_id": "django__django-13551", "content_map": {"django/django/contrib/auth/tokens.py": {"classes": {"PasswordResetTokenGenerator": {"methods": ["_make_hash_value"]}}, "functions": []}}}
+{"instance_id": "django__django-13590", "content_map": {"django/django/db/models/sql/query.py": {"classes": {"Query": {"methods": ["resolve_lookup_value"]}}, "functions": []}}}
+{"instance_id": "django__django-13658", "content_map": {"django/django/core/management/__init__.py": {"classes": {"ManagementUtility": {"methods": ["execute"]}}, "functions": []}}}
+{"instance_id": "django__django-13660", "content_map": {"django/django/core/management/commands/shell.py": {"classes": {"Command": {"methods": ["handle"]}}, "functions": []}}}
+{"instance_id": "django__django-13710", "content_map": {"django/django/contrib/admin/options.py": {"classes": {"InlineModelAdmin": {"methods": ["__init__"]}}, "functions": []}}}
+{"instance_id": "django__django-13757", "content_map": {"django/django/db/models/fields/json.py": {"classes": {"KeyTransformIsNull": {"methods": ["as_oracle", "as_sqlite"]}}, "functions": []}}}
+{"instance_id": "django__django-13768", "content_map": {"django/django/dispatch/dispatcher.py": "ALL"}}
+{"instance_id": "django__django-13925", "content_map": {"django/django/db/models/base.py": {"classes": {"Model": {"methods": ["_check_default_pk"]}}, "functions": []}}}
+{"instance_id": "django__django-13933", "content_map": {"django/django/forms/models.py": {"classes": {"ModelChoiceField": {"methods": ["to_python"]}}, "functions": []}}}
+{"instance_id": "django__django-13964", "content_map": {"django/django/db/models/base.py": {"classes": {"Model": {"methods": ["_prepare_related_fields_for_save"]}}, "functions": []}}}
+{"instance_id": "django__django-14016", "content_map": {"django/django/db/models/query_utils.py": "ALL"}}
+{"instance_id": "django__django-14017", "content_map": {"django/django/db/models/query_utils.py": {"classes": {"Q": {"methods": ["_combine"]}}, "functions": []}}}
+{"instance_id": "django__django-14155", "content_map": {"django/django/urls/resolvers.py": {"classes": {"ResolverMatch": {"methods": ["__repr__"]}}, "functions": []}}}
+{"instance_id": "django__django-14238", "content_map": {"django/django/db/models/fields/__init__.py": {"classes": {"AutoFieldMeta": {"methods": ["__subclasscheck__"]}}, "functions": []}}}
+{"instance_id": "django__django-14382", "content_map": {"django/django/core/management/templates.py": {"classes": {"TemplateCommand": {"methods": ["handle"]}}, "functions": []}}}
+{"instance_id": "django__django-14411", "content_map": {"django/django/contrib/auth/forms.py": {"classes": {"ReadOnlyPasswordHashWidget": "ALL"}, "functions": []}}}
+{"instance_id": "django__django-14534", "content_map": {"django/django/forms/boundfield.py": {"classes": {"BoundWidget": {"methods": ["id_for_label"]}}, "functions": []}}}
+{"instance_id": "django__django-14580", "content_map": {"django/django/db/migrations/serializer.py": {"classes": {"TypeSerializer": {"methods": ["serialize"]}}, "functions": []}}}
+{"instance_id": "django__django-14608", "content_map": {"django/django/forms/formsets.py": {"classes": {"BaseFormSet": {"methods": ["full_clean"]}}, "functions": []}}}
+{"instance_id": "django__django-14667", "content_map": {"django/django/db/models/sql/query.py": {"classes": {"Query": {"methods": ["add_deferred_loading"]}}, "functions": []}}}
+{"instance_id": "django__django-14672", "content_map": {"django/django/db/models/fields/reverse_related.py": {"classes": {"ManyToManyRel": {"methods": ["identity"]}}, "functions": []}}}
+{"instance_id": "django__django-14730", "content_map": {"django/django/db/models/fields/related.py": {"classes": {"ManyToManyField": {"methods": ["_check_ignored_options"]}}, "functions": []}}}
+{"instance_id": "django__django-14752", "content_map": {"django/django/contrib/admin/views/autocomplete.py": {"classes": {"AutocompleteJsonView": "ALL"}, "functions": []}}}
+{"instance_id": "django__django-14787", "content_map": {"django/django/utils/decorators.py": {"classes": {}, "functions": ["_multi_decorate"]}}}
+{"instance_id": "django__django-14855", "content_map": {"django/django/contrib/admin/helpers.py": {"classes": {"AdminReadonlyField": {"methods": ["get_admin_url"]}}, "functions": []}}}
+{"instance_id": "django__django-14915", "content_map": {"django/django/forms/models.py": {"classes": {"ModelChoiceIteratorValue": "ALL"}, "functions": []}}}
+{"instance_id": "django__django-14997", "content_map": {"django/django/db/backends/ddl_references.py": {"classes": {"Expressions": {"methods": ["rename_table_references"]}}, "functions": []}}}
+{"instance_id": "django__django-14999", "content_map": {"django/django/db/migrations/operations/models.py": {"classes": {"RenameModel": {"methods": ["database_forwards"]}}, "functions": []}}}
+{"instance_id": "django__django-15061", "content_map": {"django/django/forms/widgets.py": {"classes": {"MultiWidget": {"methods": ["id_for_label"]}}, "functions": []}}}
+{"instance_id": "django__django-15202", "content_map": {"django/django/core/validators.py": {"classes": {"URLValidator": {"methods": ["__call__"]}}, "functions": []}}}
+{"instance_id": "django__django-15213", "content_map": {"django/django/db/models/fields/__init__.py": {"classes": {"BooleanField": "ALL"}, "functions": []}}}
+{"instance_id": "django__django-15252", "content_map": {"django/django/db/migrations/executor.py": {"classes": {"MigrationExecutor": {"methods": ["migrate"]}}, "functions": []}}}
+{"instance_id": "django__django-15320", "content_map": {"django/django/db/models/expressions.py": {"classes": {"Subquery": {"methods": ["__init__"]}}, "functions": []}}}
+{"instance_id": "django__django-15347", "content_map": {"django/django/contrib/messages/storage/cookie.py": {"classes": {"MessageEncoder": {"methods": ["default"]}}, "functions": []}}}
+{"instance_id": "django__django-15388", "content_map": {"django/django/template/autoreload.py": {"classes": {}, "functions": ["template_changed"]}}}
+{"instance_id": "django__django-15400", "content_map": {"django/django/utils/functional.py": {"classes": {"SimpleLazyObject": "ALL"}, "functions": []}}}
+{"instance_id": "django__django-15498", "content_map": {"django/django/views/static.py": {"classes": {}, "functions": ["was_modified_since"]}}}
+{"instance_id": "django__django-15695", "content_map": {"django/django/db/migrations/operations/models.py": {"classes": {"RenameIndex": {"methods": ["database_forwards"]}}, "functions": []}}}
+{"instance_id": "django__django-15738", "content_map": {"django/django/db/migrations/autodetector.py": {"classes": {"MigrationAutodetector": {"methods": ["_generate_added_field"]}}, "functions": []}}}
+{"instance_id": "django__django-15781", "content_map": {"django/django/core/management/base.py": {"classes": {"BaseCommand": {"methods": ["create_parser"]}}, "functions": []}}}
+{"instance_id": "django__django-15789", "content_map": {"django/django/utils/html.py": {"classes": {}, "functions": ["json_script"]}}}
+{"instance_id": "django__django-15790", "content_map": {"django/django/core/checks/templates.py": {"classes": {}, "functions": ["check_for_template_tags_with_the_same_name"]}}}
+{"instance_id": "django__django-15814", "content_map": {"django/django/db/models/sql/query.py": {"classes": {"Query": {"methods": ["deferred_to_data"]}}, "functions": []}}}
+{"instance_id": "django__django-15819", "content_map": {"django/django/core/management/commands/inspectdb.py": {"classes": {"Command": {"methods": ["handle_inspection"]}}, "functions": []}}}
+{"instance_id": "django__django-15851", "content_map": {"django/django/db/backends/postgresql/client.py": {"classes": {"DatabaseClient": {"methods": ["settings_to_cmd_args_env"]}}, "functions": []}}}
+{"instance_id": "django__django-15902", "content_map": {"django/django/forms/formsets.py": {"classes": {"ManagementForm": "ALL"}, "functions": []}}}
+{"instance_id": "django__django-15996", "content_map": {"django/django/db/migrations/serializer.py": "ALL"}}
+{"instance_id": "django__django-16041", "content_map": {"django/django/forms/formsets.py": {"classes": {"BaseFormSet": {"methods": ["empty_form"]}}, "functions": []}}}
+{"instance_id": "django__django-16046", "content_map": {"django/django/utils/numberformat.py": {"classes": {}, "functions": ["format"]}}}
+{"instance_id": "django__django-16139", "content_map": {"django/django/contrib/auth/forms.py": {"classes": {"UserChangeForm": {"methods": ["__init__"]}}, "functions": []}}}
+{"instance_id": "django__django-16229", "content_map": {"django/django/forms/boundfield.py": {"classes": {"BoundField": {"methods": ["as_widget"]}}, "functions": []}}}
+{"instance_id": "django__django-16255", "content_map": {"django/django/contrib/sitemaps/__init__.py": {"classes": {"Sitemap": {"methods": ["get_latest_lastmod"]}}, "functions": []}}}
+{"instance_id": "django__django-16379", "content_map": {"django/django/core/cache/backends/filebased.py": {"classes": {"FileBasedCache": {"methods": ["has_key"]}}, "functions": []}}}
+{"instance_id": "django__django-16400", "content_map": {"django/django/contrib/auth/management/__init__.py": {"classes": {}, "functions": ["create_permissions"]}}}
+{"instance_id": "django__django-16408", "content_map": {"django/django/db/models/sql/compiler.py": {"classes": {"SQLCompiler": "ALL"}, "functions": []}}}
+{"instance_id": "django__django-16527", "content_map": {"django/django/contrib/admin/templatetags/admin_modify.py": {"classes": {}, "functions": ["submit_row"]}}}
+{"instance_id": "django__django-16595", "content_map": {"django/django/db/migrations/operations/fields.py": {"classes": {"AlterField": {"methods": ["reduce"]}}, "functions": []}}}
+{"instance_id": "django__django-16816", "content_map": {"django/django/contrib/admin/checks.py": {"classes": {"ModelAdminChecks": {"methods": ["_check_list_display_item"]}}, "functions": []}}}
+{"instance_id": "django__django-16820", "content_map": {"django/django/db/migrations/operations/models.py": {"classes": {"CreateModel": {"methods": ["reduce"]}}, "functions": []}}}
+{"instance_id": "django__django-16873", "content_map": {"django/django/template/defaultfilters.py": {"classes": {}, "functions": ["join"]}}}
+{"instance_id": "django__django-16910", "content_map": {"django/django/db/models/sql/query.py": {"classes": {"Query": {"methods": ["_get_only_select_mask"]}}, "functions": []}}}
+{"instance_id": "django__django-17051", "content_map": {"django/django/db/models/query.py": {"classes": {"QuerySet": {"methods": ["_batched_insert"]}}, "functions": []}}}
+{"instance_id": "django__django-17087", "content_map": {"django/django/db/migrations/serializer.py": {"classes": {"FunctionTypeSerializer": {"methods": ["serialize"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-18869", "content_map": {"matplotlib/lib/matplotlib/__init__.py": "ALL"}}
+{"instance_id": "matplotlib__matplotlib-22711", "content_map": {"matplotlib/lib/matplotlib/widgets.py": {"classes": {"RangeSlider": {"methods": ["_update_val_from_pos", "_update", "set_val"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-22835", "content_map": {"matplotlib/lib/matplotlib/artist.py": "ALL"}}
+{"instance_id": "matplotlib__matplotlib-23299", "content_map": {"matplotlib/lib/matplotlib/__init__.py": {"classes": {}, "functions": ["rc_context"]}}}
+{"instance_id": "matplotlib__matplotlib-23314", "content_map": {"matplotlib/lib/mpl_toolkits/mplot3d/axes3d.py": {"classes": {"Axes3D": {"methods": ["draw"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-23476", "content_map": {"matplotlib/lib/matplotlib/figure.py": {"classes": {"Figure": {"methods": ["__getstate__"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-23562", "content_map": {"matplotlib/lib/mpl_toolkits/mplot3d/art3d.py": {"classes": {"Poly3DCollection": {"methods": ["get_facecolor", "get_edgecolor"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-23563", "content_map": {"matplotlib/lib/mpl_toolkits/mplot3d/art3d.py": {"classes": {"Line3D": {"methods": ["set_3d_properties"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-23913", "content_map": {"matplotlib/lib/matplotlib/legend.py": "ALL"}}
+{"instance_id": "matplotlib__matplotlib-23964", "content_map": {"matplotlib/lib/matplotlib/backends/backend_ps.py": {"classes": {"RendererPS": {"methods": ["draw_text"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-23987", "content_map": {"matplotlib/lib/matplotlib/figure.py": {"classes": {"Figure": {"methods": ["__init__"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-24149", "content_map": {"matplotlib/lib/matplotlib/axes/_axes.py": {"classes": {"Axes": {"methods": ["_convert_dx"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-24265", "content_map": {"matplotlib/lib/matplotlib/style/core.py": "ALL"}}
+{"instance_id": "matplotlib__matplotlib-24334", "content_map": {"matplotlib/lib/matplotlib/axis.py": {"classes": {"Axis": {"methods": ["set_ticks"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-24970", "content_map": {"matplotlib/lib/matplotlib/colors.py": {"classes": {"Colormap": {"methods": ["__call__"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-25079", "content_map": {"matplotlib/lib/matplotlib/colors.py": {"classes": {"Normalize": {"methods": ["autoscale"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-25311", "content_map": {"matplotlib/lib/matplotlib/offsetbox.py": {"classes": {"DraggableBase": "ALL"}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-25332", "content_map": {"matplotlib/lib/matplotlib/cbook.py": {"classes": {"Grouper": "ALL"}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-25433", "content_map": {"matplotlib/lib/matplotlib/figure.py": {"classes": {"FigureBase": {"methods": ["delaxes"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-25442", "content_map": {"matplotlib/lib/matplotlib/offsetbox.py": {"classes": {"DraggableBase": "ALL"}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-25498", "content_map": {"matplotlib/lib/matplotlib/colorbar.py": {"classes": {"Colorbar": {"methods": ["__init__", "_process_values"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-26011", "content_map": {"matplotlib/lib/matplotlib/axis.py": {"classes": {"Axis": {"methods": ["_set_lim"]}}, "functions": []}}}
+{"instance_id": "matplotlib__matplotlib-26020", "content_map": {"matplotlib/lib/mpl_toolkits/axes_grid1/axes_grid.py": "ALL"}}
+{"instance_id": "mwaskom__seaborn-2848", "content_map": {"seaborn/seaborn/_oldcore.py": {"classes": {"HueMapping": {"methods": ["_lookup_single"]}}, "functions": []}}}
+{"instance_id": "mwaskom__seaborn-3010", "content_map": {"seaborn/seaborn/_stats/regression.py": {"classes": {"PolyFit": {"methods": ["__call__"]}}, "functions": []}}}
+{"instance_id": "mwaskom__seaborn-3190", "content_map": {"seaborn/seaborn/_core/scales.py": {"classes": {"ContinuousBase": {"methods": ["_setup"]}}, "functions": []}}}
+{"instance_id": "mwaskom__seaborn-3407", "content_map": {"seaborn/seaborn/axisgrid.py": {"classes": {"PairGrid": {"methods": ["map_diag"]}}, "functions": []}}}
+{"instance_id": "pallets__flask-4045", "content_map": {"flask/src/flask/blueprints.py": {"classes": {"Blueprint": {"methods": ["__init__", "add_url_rule"]}}, "functions": []}}}
+{"instance_id": "pallets__flask-4992", "content_map": {"flask/src/flask/config.py": {"classes": {"Config": {"methods": ["from_file"]}}, "functions": []}}}
+{"instance_id": "pallets__flask-5063", "content_map": {"flask/src/flask/cli.py": "ALL"}}
+{"instance_id": "psf__requests-1963", "content_map": {"requests/requests/sessions.py": {"classes": {"SessionRedirectMixin": {"methods": ["resolve_redirects"]}}, "functions": []}}}
+{"instance_id": "psf__requests-2148", "content_map": {"requests/requests/models.py": "ALL"}}
+{"instance_id": "psf__requests-2317", "content_map": {"requests/requests/sessions.py": "ALL"}}
+{"instance_id": "psf__requests-2674", "content_map": {"requests/requests/adapters.py": "ALL"}}
+{"instance_id": "psf__requests-3362", "content_map": {"requests/requests/utils.py": {"classes": {}, "functions": ["stream_decode_response_unicode"]}}}
+{"instance_id": "psf__requests-863", "content_map": {"requests/requests/models.py": {"classes": {"Request": {"methods": ["register_hook"]}}, "functions": []}}}
+{"instance_id": "pydata__xarray-3364", "content_map": {"xarray/xarray/core/concat.py": {"classes": {}, "functions": ["_dataset_concat"]}}}
+{"instance_id": "pydata__xarray-4094", "content_map": {"xarray/xarray/core/dataarray.py": {"classes": {"DataArray": {"methods": ["to_unstacked_dataset"]}}, "functions": []}}}
+{"instance_id": "pydata__xarray-4248", "content_map": {"xarray/xarray/core/formatting.py": {"classes": {}, "functions": ["inline_variable_array_repr"]}}}
+{"instance_id": "pydata__xarray-4493", "content_map": {"xarray/xarray/core/variable.py": {"classes": {}, "functions": ["as_variable"]}}}
+{"instance_id": "pydata__xarray-5131", "content_map": {"xarray/xarray/core/groupby.py": {"classes": {"GroupBy": {"methods": ["__repr__"]}}, "functions": []}}}
+{"instance_id": "pylint-dev__pylint-5859", "content_map": {"pylint/pylint/checkers/misc.py": {"classes": {"EncodingChecker": {"methods": ["open"]}}, "functions": []}}}
+{"instance_id": "pylint-dev__pylint-6506", "content_map": {"pylint/pylint/config/config_initialization.py": {"classes": {}, "functions": ["_config_initialization"]}}}
+{"instance_id": "pylint-dev__pylint-7080", "content_map": {"pylint/pylint/lint/expand_modules.py": {"classes": {}, "functions": ["_is_ignored_file"]}}}
+{"instance_id": "pylint-dev__pylint-7114", "content_map": {"pylint/pylint/lint/expand_modules.py": {"classes": {}, "functions": ["expand_modules"]}}}
+{"instance_id": "pylint-dev__pylint-7228", "content_map": {"pylint/pylint/config/argument.py": "ALL"}}
+{"instance_id": "pylint-dev__pylint-7993", "content_map": {"pylint/pylint/reporters/text.py": {"classes": {"TextReporter": {"methods": ["on_set_current_module"]}}, "functions": []}}}
+{"instance_id": "pytest-dev__pytest-11143", "content_map": {"pytest/src/_pytest/assertion/rewrite.py": {"classes": {"AssertionRewriter": {"methods": ["run"]}}, "functions": []}}}
+{"instance_id": "pytest-dev__pytest-11148", "content_map": {"pytest/src/_pytest/pathlib.py": {"classes": {}, "functions": ["import_path"]}}}
+{"instance_id": "pytest-dev__pytest-5103", "content_map": {"pytest/src/_pytest/assertion/rewrite.py": {"classes": {"AssertionRewriter": "ALL"}, "functions": []}}}
+{"instance_id": "pytest-dev__pytest-5221", "content_map": {"pytest/src/_pytest/python.py": {"classes": {}, "functions": ["_showfixtures_main"]}}}
+{"instance_id": "pytest-dev__pytest-5227", "content_map": {"pytest/src/_pytest/logging.py": "ALL"}}
+{"instance_id": "pytest-dev__pytest-5413", "content_map": {"pytest/src/_pytest/_code/code.py": {"classes": {"ExceptionInfo": "ALL"}, "functions": []}}}
+{"instance_id": "pytest-dev__pytest-5495", "content_map": {"pytest/src/_pytest/assertion/util.py": {"classes": {}, "functions": ["_compare_eq_sequence"]}}}
+{"instance_id": "pytest-dev__pytest-5692", "content_map": {"pytest/src/_pytest/junitxml.py": "ALL"}}
+{"instance_id": "pytest-dev__pytest-6116", "content_map": {"pytest/src/_pytest/main.py": {"classes": {}, "functions": ["pytest_addoption"]}}}
+{"instance_id": "pytest-dev__pytest-7168", "content_map": {"pytest/src/_pytest/_io/saferepr.py": {"classes": {}, "functions": ["_format_repr_exception"]}}}
+{"instance_id": "pytest-dev__pytest-7220", "content_map": {"pytest/src/_pytest/nodes.py": "ALL"}}
+{"instance_id": "pytest-dev__pytest-7373", "content_map": {"pytest/src/_pytest/mark/evaluate.py": "ALL"}}
+{"instance_id": "pytest-dev__pytest-7432", "content_map": {"pytest/src/_pytest/skipping.py": {"classes": {}, "functions": ["pytest_runtest_makereport"]}}}
+{"instance_id": "pytest-dev__pytest-7490", "content_map": {"pytest/src/_pytest/skipping.py": {"classes": {}, "functions": ["pytest_runtest_setup", "pytest_runtest_call"]}}}
+{"instance_id": "pytest-dev__pytest-8365", "content_map": {"pytest/src/_pytest/tmpdir.py": {"classes": {"TempPathFactory": {"methods": ["getbasetemp"]}}, "functions": []}}}
+{"instance_id": "pytest-dev__pytest-8906", "content_map": {"pytest/src/_pytest/python.py": {"classes": {"Module": {"methods": ["_importtestmodule"]}}, "functions": []}}}
+{"instance_id": "pytest-dev__pytest-9359", "content_map": {"pytest/src/_pytest/_code/source.py": {"classes": {}, "functions": ["get_statement_startend2"]}}}
+{"instance_id": "scikit-learn__scikit-learn-10297", "content_map": {"scikit-learn/sklearn/linear_model/ridge.py": {"classes": {"RidgeCV": "ALL", "RidgeClassifierCV": "ALL"}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-10508", "content_map": {"scikit-learn/sklearn/preprocessing/label.py": {"classes": {"LabelEncoder": {"methods": ["transform", "inverse_transform"]}}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-10949", "content_map": {"scikit-learn/sklearn/utils/validation.py": {"classes": {}, "functions": ["check_array"]}}}
+{"instance_id": "scikit-learn__scikit-learn-11040", "content_map": {"scikit-learn/sklearn/neighbors/base.py": {"classes": {"NeighborsBase": {"methods": ["_fit"]}, "KNeighborsMixin": {"methods": ["kneighbors"]}}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-11281", "content_map": {"scikit-learn/sklearn/mixture/base.py": {"classes": {"BaseMixture": "ALL"}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-12471", "content_map": {"scikit-learn/sklearn/preprocessing/_encoders.py": {"classes": {"_BaseEncoder": {"methods": ["_transform"]}}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-13142", "content_map": {"scikit-learn/sklearn/mixture/base.py": {"classes": {"BaseMixture": {"methods": ["fit_predict"]}}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-13241", "content_map": {"scikit-learn/sklearn/decomposition/kernel_pca.py": "ALL"}}
+{"instance_id": "scikit-learn__scikit-learn-13439", "content_map": {"scikit-learn/sklearn/pipeline.py": {"classes": {"Pipeline": "ALL"}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-13496", "content_map": {"scikit-learn/sklearn/ensemble/iforest.py": {"classes": {"IsolationForest": "ALL"}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-13497", "content_map": {"scikit-learn/sklearn/feature_selection/mutual_info_.py": "ALL"}}
+{"instance_id": "scikit-learn__scikit-learn-13584", "content_map": {"scikit-learn/sklearn/utils/_pprint.py": {"classes": {}, "functions": ["_changed_params"]}}}
+{"instance_id": "scikit-learn__scikit-learn-13779", "content_map": {"scikit-learn/sklearn/ensemble/voting.py": {"classes": {"_BaseVoting": {"methods": ["fit"]}}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-14087", "content_map": {"scikit-learn/sklearn/linear_model/logistic.py": {"classes": {"LogisticRegressionCV": {"methods": ["fit"]}}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-14092", "content_map": {"scikit-learn/sklearn/neighbors/nca.py": "ALL"}}
+{"instance_id": "scikit-learn__scikit-learn-14894", "content_map": {"scikit-learn/sklearn/svm/base.py": {"classes": {"BaseLibSVM": {"methods": ["_sparse_fit"]}}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-14983", "content_map": {"scikit-learn/sklearn/model_selection/_split.py": {"classes": {"_RepeatedSplits": "ALL"}, "functions": ["_build_repr"]}}}
+{"instance_id": "scikit-learn__scikit-learn-15512", "content_map": {"scikit-learn/sklearn/cluster/_affinity_propagation.py": {"classes": {"AffinityPropagation": {"methods": ["predict"]}}, "functions": ["affinity_propagation"]}}}
+{"instance_id": "scikit-learn__scikit-learn-15535", "content_map": {"scikit-learn/sklearn/metrics/cluster/_supervised.py": {"classes": {}, "functions": ["check_clusterings"]}}}
+{"instance_id": "scikit-learn__scikit-learn-25500", "content_map": {"scikit-learn/sklearn/isotonic.py": {"classes": {"IsotonicRegression": "ALL"}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-25570", "content_map": {"scikit-learn/sklearn/compose/_column_transformer.py": {"classes": {"ColumnTransformer": {"methods": ["_hstack"]}}, "functions": []}}}
+{"instance_id": "scikit-learn__scikit-learn-25638", "content_map": {"scikit-learn/sklearn/utils/multiclass.py": {"classes": {}, "functions": ["type_of_target", "is_multilabel"]}}}
+{"instance_id": "scikit-learn__scikit-learn-25747", "content_map": {"scikit-learn/sklearn/utils/_set_output.py": {"classes": {}, "functions": ["_wrap_in_pandas_container"]}}}
+{"instance_id": "sphinx-doc__sphinx-10325", "content_map": {"sphinx/sphinx/ext/autodoc/__init__.py": {"classes": {"Documenter": {"methods": ["filter_members"]}}, "functions": ["inherited_members_option"]}}}
+{"instance_id": "sphinx-doc__sphinx-10451", "content_map": {"sphinx/sphinx/ext/autodoc/typehints.py": {"classes": {}, "functions": ["augment_descriptions_with_types", "modify_field_list"]}}}
+{"instance_id": "sphinx-doc__sphinx-11445", "content_map": {"sphinx/sphinx/util/rst.py": "ALL"}}
+{"instance_id": "sphinx-doc__sphinx-7686", "content_map": {"sphinx/sphinx/ext/autosummary/generate.py": "ALL"}}
+{"instance_id": "sphinx-doc__sphinx-7738", "content_map": {"sphinx/sphinx/ext/napoleon/docstring.py": {"classes": {"GoogleDocstring": {"methods": ["_escape_args_and_kwargs"]}}, "functions": []}}}
+{"instance_id": "sphinx-doc__sphinx-7975", "content_map": {"sphinx/sphinx/environment/adapters/indexentries.py": {"classes": {"IndexEntries": {"methods": ["create_index"]}}, "functions": []}}}
+{"instance_id": "sphinx-doc__sphinx-8273", "content_map": {"sphinx/sphinx/builders/manpage.py": "ALL"}}
+{"instance_id": "sphinx-doc__sphinx-8282", "content_map": {"sphinx/sphinx/ext/autodoc/__init__.py": {"classes": {"FunctionDocumenter": {"methods": ["format_signature"]}, "ClassDocumenter": {"methods": ["format_signature"]}, "MethodDocumenter": {"methods": ["format_signature"]}}, "functions": []}}}
+{"instance_id": "sphinx-doc__sphinx-8435", "content_map": {"sphinx/sphinx/ext/autodoc/__init__.py": {"classes": {"DataDocumenter": {"methods": ["add_directive_header"]}, "AttributeDocumenter": {"methods": ["add_directive_header"]}}, "functions": []}}}
+{"instance_id": "sphinx-doc__sphinx-8474", "content_map": {"sphinx/sphinx/domains/std.py": {"classes": {"StandardDomain": {"methods": ["_resolve_numref_xref"]}}, "functions": []}}}
+{"instance_id": "sphinx-doc__sphinx-8506", "content_map": {"sphinx/sphinx/domains/std.py": "ALL"}}
+{"instance_id": "sphinx-doc__sphinx-8595", "content_map": {"sphinx/sphinx/ext/autodoc/__init__.py": {"classes": {"ModuleDocumenter": {"methods": ["get_object_members"]}}, "functions": []}}}
+{"instance_id": "sphinx-doc__sphinx-8627", "content_map": {"sphinx/sphinx/util/typing.py": "ALL"}}
+{"instance_id": "sphinx-doc__sphinx-8713", "content_map": {"sphinx/sphinx/ext/napoleon/docstring.py": {"classes": {"GoogleDocstring": {"methods": ["_parse_other_parameters_section"]}}, "functions": []}}}
+{"instance_id": "sphinx-doc__sphinx-8721", "content_map": {"sphinx/sphinx/ext/viewcode.py": {"classes": {}, "functions": ["collect_pages"]}}}
+{"instance_id": "sphinx-doc__sphinx-8801", "content_map": {"sphinx/sphinx/ext/autodoc/importer.py": {"classes": {}, "functions": ["get_class_members"]}}}
+{"instance_id": "sympy__sympy-11400", "content_map": {"sympy/sympy/printing/ccode.py": {"classes": {"CCodePrinter": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-11870", "content_map": {"sympy/sympy/functions/elementary/trigonometric.py": "ALL"}}
+{"instance_id": "sympy__sympy-11897", "content_map": {"sympy/sympy/printing/latex.py": {"classes": {"LatexPrinter": {"methods": ["_needs_mul_brackets"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-12171", "content_map": {"sympy/sympy/printing/mathematica.py": {"classes": {"MCodePrinter": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-12236", "content_map": {"sympy/sympy/polys/domains/polynomialring.py": {"classes": {"PolynomialRing": {"methods": ["from_FractionField"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-12419", "content_map": {"sympy/sympy/matrices/expressions/matexpr.py": "ALL"}}
+{"instance_id": "sympy__sympy-12454", "content_map": {"sympy/sympy/matrices/matrices.py": {"classes": {"MatrixProperties": {"methods": ["_eval_is_upper_hessenberg", "is_upper"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-12481", "content_map": {"sympy/sympy/combinatorics/permutations.py": {"classes": {"Permutation": {"methods": ["__new__"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13031", "content_map": {"sympy/sympy/matrices/sparse.py": {"classes": {"MutableSparseMatrix": {"methods": ["col_join", "row_join"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13043", "content_map": {"sympy/sympy/integrals/intpoly.py": {"classes": {}, "functions": ["decompose"]}}}
+{"instance_id": "sympy__sympy-13146", "content_map": {"sympy/sympy/core/operations.py": {"classes": {"AssocOp": {"methods": ["_eval_evalf"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13177", "content_map": {"sympy/sympy/core/mod.py": {"classes": {"Mod": {"methods": ["eval"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13437", "content_map": {"sympy/sympy/functions/combinatorial/numbers.py": {"classes": {"bell": {"methods": ["eval"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13471", "content_map": {"sympy/sympy/core/numbers.py": {"classes": {"Float": {"methods": ["__new__"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13480", "content_map": {"sympy/sympy/functions/elementary/hyperbolic.py": {"classes": {"coth": {"methods": ["eval"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13647", "content_map": {"sympy/sympy/matrices/common.py": {"classes": {"MatrixShaping": {"methods": ["_eval_col_insert"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13773", "content_map": {"sympy/sympy/matrices/common.py": {"classes": {"MatrixArithmetic": {"methods": ["__matmul__", "__rmatmul__"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13895", "content_map": {"sympy/sympy/core/numbers.py": {"classes": {"Integer": {"methods": ["_eval_power"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13915", "content_map": {"sympy/sympy/core/mul.py": {"classes": {"Mul": {"methods": ["flatten"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-13971", "content_map": {"sympy/sympy/printing/latex.py": {"classes": {"LatexPrinter": {"methods": ["_print_SeqFormula"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-14024", "content_map": {"sympy/sympy/core/numbers.py": {"classes": {"Rational": {"methods": ["_eval_power"]}, "Integer": {"methods": ["_eval_power"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-14308", "content_map": {"sympy/sympy/printing/pretty/pretty.py": {"classes": {"PrettyPrinter": {"methods": ["_print_BasisDependent"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-14317", "content_map": {"sympy/sympy/printing/latex.py": {"classes": {"LatexPrinter": {"methods": ["_print_Poly"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-14396", "content_map": {"sympy/sympy/polys/polyoptions.py": {"classes": {"Domain": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-14774", "content_map": {"sympy/sympy/printing/latex.py": {"classes": {"LatexPrinter": {"methods": ["_print_Function"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-14817", "content_map": {"sympy/sympy/printing/pretty/pretty.py": {"classes": {"PrettyPrinter": {"methods": ["_print_MatAdd"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-15011", "content_map": {"sympy/sympy/utilities/lambdify.py": {"classes": {"_EvaluatorPrinter": {"methods": ["_preprocess"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-15308", "content_map": {"sympy/sympy/printing/latex.py": {"classes": {"LatexPrinter": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-15345", "content_map": {"sympy/sympy/printing/mathematica.py": "ALL"}}
+{"instance_id": "sympy__sympy-15346", "content_map": {"sympy/sympy/simplify/trigsimp.py": {"classes": {}, "functions": ["_futrig"]}}}
+{"instance_id": "sympy__sympy-15609", "content_map": {"sympy/sympy/printing/latex.py": {"classes": {"LatexPrinter": {"methods": ["_print_MatrixElement"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-15678", "content_map": {"sympy/sympy/geometry/util.py": {"classes": {}, "functions": ["idiff"]}}}
+{"instance_id": "sympy__sympy-16106", "content_map": {"sympy/sympy/printing/mathml.py": {"classes": {"MathMLPresentationPrinter": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-16281", "content_map": {"sympy/sympy/printing/pretty/pretty.py": {"classes": {"PrettyPrinter": {"methods": ["_print_Product"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-16503", "content_map": {"sympy/sympy/printing/pretty/pretty.py": {"classes": {"PrettyPrinter": {"methods": ["_print_Sum"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-16792", "content_map": {"sympy/sympy/utilities/codegen.py": {"classes": {"CodeGen": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-16988", "content_map": {"sympy/sympy/sets/sets.py": {"classes": {"Intersection": {"methods": ["__new__"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-17022", "content_map": {"sympy/sympy/printing/pycode.py": {"classes": {"NumPyPrinter": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-17139", "content_map": {"sympy/sympy/simplify/fu.py": {"classes": {}, "functions": ["_TR56"]}}}
+{"instance_id": "sympy__sympy-17630", "content_map": {"sympy/sympy/matrices/expressions/matexpr.py": {"classes": {}, "functions": ["get_postprocessor"]}}}
+{"instance_id": "sympy__sympy-17655", "content_map": {"sympy/sympy/geometry/point.py": {"classes": {"Point": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-18057", "content_map": {"sympy/sympy/core/expr.py": {"classes": {"Expr": {"methods": ["__eq__"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-18087", "content_map": {"sympy/sympy/core/exprtools.py": {"classes": {"Factors": {"methods": ["__init__", "as_expr"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-18189", "content_map": {"sympy/sympy/solvers/diophantine.py": {"classes": {}, "functions": ["diophantine"]}}}
+{"instance_id": "sympy__sympy-18199", "content_map": {"sympy/sympy/ntheory/residue_ntheory.py": "ALL"}}
+{"instance_id": "sympy__sympy-18532", "content_map": {"sympy/sympy/core/basic.py": {"classes": {"Basic": {"methods": ["atoms"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-18621", "content_map": {"sympy/sympy/matrices/expressions/blockmatrix.py": {"classes": {"BlockDiagMatrix": {"methods": ["blocks"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-18698", "content_map": {"sympy/sympy/polys/polytools.py": "ALL"}}
+{"instance_id": "sympy__sympy-18835", "content_map": {"sympy/sympy/utilities/iterables.py": {"classes": {}, "functions": ["uniq"]}}}
+{"instance_id": "sympy__sympy-19007", "content_map": {"sympy/sympy/matrices/expressions/blockmatrix.py": "ALL"}}
+{"instance_id": "sympy__sympy-19254", "content_map": {"sympy/sympy/polys/factortools.py": {"classes": {}, "functions": ["dup_zz_mignotte_bound"]}}}
+{"instance_id": "sympy__sympy-19487", "content_map": {"sympy/sympy/functions/elementary/complexes.py": {"classes": {"sign": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-20049", "content_map": {"sympy/sympy/physics/vector/point.py": {"classes": {"Point": {"methods": ["vel"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-20154", "content_map": {"sympy/sympy/utilities/iterables.py": {"classes": {}, "functions": ["partitions"]}}}
+{"instance_id": "sympy__sympy-20212", "content_map": {"sympy/sympy/core/power.py": {"classes": {"Pow": {"methods": ["__new__"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-20322", "content_map": {"sympy/sympy/core/mul.py": "ALL"}}
+{"instance_id": "sympy__sympy-20442", "content_map": {"sympy/sympy/physics/units/util.py": "ALL"}}
+{"instance_id": "sympy__sympy-20590", "content_map": {"sympy/sympy/core/_print_helpers.py": {"classes": {"Printable": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-20639", "content_map": {"sympy/sympy/printing/pretty/pretty.py": {"classes": {"PrettyPrinter": {"methods": ["_print_nth_root", "_print_Pow"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-21055", "content_map": {"sympy/sympy/assumptions/refine.py": "ALL"}}
+{"instance_id": "sympy__sympy-21171", "content_map": {"sympy/sympy/printing/latex.py": {"classes": {"LatexPrinter": {"methods": ["_print_SingularityFunction"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-21379", "content_map": {"sympy/sympy/core/mod.py": {"classes": {"Mod": {"methods": ["eval"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-21612", "content_map": {"sympy/sympy/printing/str.py": {"classes": {"StrPrinter": {"methods": ["_print_Mul"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-21614", "content_map": {"sympy/sympy/core/function.py": {"classes": {"Derivative": "ALL"}, "functions": []}}}
+{"instance_id": "sympy__sympy-21627", "content_map": {"sympy/sympy/functions/elementary/complexes.py": {"classes": {"Abs": {"methods": ["eval"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-21847", "content_map": {"sympy/sympy/polys/monomials.py": {"classes": {}, "functions": ["itermonomials"]}}}
+{"instance_id": "sympy__sympy-22005", "content_map": {"sympy/sympy/solvers/polysys.py": {"classes": {}, "functions": ["solve_generic"]}}}
+{"instance_id": "sympy__sympy-22714", "content_map": {"sympy/sympy/geometry/point.py": {"classes": {"Point": {"methods": ["__new__"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-22840", "content_map": {"sympy/sympy/simplify/cse_main.py": {"classes": {}, "functions": ["tree_cse"]}}}
+{"instance_id": "sympy__sympy-23117", "content_map": {"sympy/sympy/tensor/array/ndim_array.py": {"classes": {"NDimArray": {"methods": ["_parse_index", "_scan_iterable_shape", "_check_index_for_getitem"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-23191", "content_map": {"sympy/sympy/printing/pretty/pretty.py": {"classes": {"PrettyPrinter": {"methods": ["_print_BasisDependent"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-23262", "content_map": {"sympy/sympy/utilities/lambdify.py": {"classes": {}, "functions": ["_recursive_to_string"]}}}
+{"instance_id": "sympy__sympy-24066", "content_map": {"sympy/sympy/physics/units/unitsystem.py": {"classes": {"UnitSystem": {"methods": ["_collect_factor_and_dimension"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-24102", "content_map": {"sympy/sympy/parsing/mathematica.py": {"classes": {"MathematicaParser": {"methods": ["_from_mathematica_to_tokens"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-24152", "content_map": {"sympy/sympy/physics/quantum/tensorproduct.py": {"classes": {"TensorProduct": {"methods": ["_eval_expand_tensorproduct"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-24213", "content_map": {"sympy/sympy/physics/units/unitsystem.py": {"classes": {"UnitSystem": {"methods": ["_collect_factor_and_dimension"]}}, "functions": []}}}
+{"instance_id": "sympy__sympy-24909", "content_map": {"sympy/sympy/physics/units/prefixes.py": "ALL"}}

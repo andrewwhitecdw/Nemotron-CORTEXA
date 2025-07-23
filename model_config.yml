@@ -1,0 +1,14 @@
+deepseek-v3-0324:
+  base_url: 'https://api.deepseek.com'
+  api_key_name: 'DEEPSEEK_API_KEY'
+  model_name: 'deepseek-chat'
+
+deepseek-v3-0324-nvdev:
+  base_url: 'https://integrate.api.nvidia.com/v1'
+  api_key_name: 'NVIDIA_API_KEY'
+  model_name: 'nvdev/deepseek-ai/deepseek-v3-0324'
+
+llama-3.3-70b-instruct:
+  base_url: 'https://integrate.api.nvidia.com/v1'
+  api_key_name: 'NVIDIA_API_KEY'
+  model_name: 'nvdev/meta/llama-3.3-70b-instruct'
