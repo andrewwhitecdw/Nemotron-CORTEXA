@@ -855,7 +855,13 @@ def apply_patch(llm_output,
     
     if edit_style.lower() == 'json':
         return parse_and_apply_json_edit(llm_output, instance_obj, logger=logger, inplace=False)
-    elif edit_style.lower() == 'search_replace':
+    elif edit_style.lower() in ['search_replace', 'search_replace_thinking']:
+        if edit_style.lower() == 'search_replace_thinking':
+            if '<solution>' in llm_output:
+                llm_output = llm_output.split('<solution>')[1]
+            if '</solution>' in llm_output:
+                llm_output = llm_output.split('</solution>')[0]
+            
         return parse_and_apply_search_replace(extract_python_blocks(llm_output), instance_obj, llm_output=llm_output, logger=logger, inplace=False)
     elif edit_style.lower() == 'edit_command':
         return parse_and_apply_edit_commands(extract_python_blocks(llm_output), instance_obj, logger=logger, inplace=False)

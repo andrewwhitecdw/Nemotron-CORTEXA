@@ -19,7 +19,15 @@ EDIT_PREMISE = (
     + f"Each line of the code may be prefixed with its corresponding line number."
 )
 
-EDIT_INSTRUCTION_COMMAND = """Please generate `edit_file` commands to fix the issue.
+EDIT_INSTRUCTION_COMMAND = """
+<issue>
+{problem_statement}
+</issue>
+<code>
+{content}
+</code>
+
+Please generate `edit_file` commands to fix the issue.
 
 The `edit_file` command takes four arguments:
 
@@ -42,7 +50,15 @@ Important Instructions:
 
 Wrap the `edit_file` command in ```python...``` blocks."""
 
-EDIT_INSTRUCTION_JSON = """Please generate edit commands in the form of valid json objects to fix the issue. A valid json object must follow the structure:
+EDIT_INSTRUCTION_JSON = """
+<issue>
+{problem_statement}
+</issue>
+<code>
+{content}
+</code>
+
+Please generate edit commands in the form of valid json objects to fix the issue. A valid json object must follow the structure:
 {
     "filepath": "string,
     "start": "integer",
@@ -67,7 +83,15 @@ Important Instructions:
 
 5. If you need to add a new variable/function/class/method, make sure you do not overwrite existing code. A helpful tip is to make sure the start line is an empty line. Be sure to include any new imports that your new code needs and make sure they do not overwrite existing import statements."""
 
-EDIT_INSTRUCTION_SEARCH_REPLACE = """Please generate *SEARCH/REPLACE* edits to fix the issue.
+EDIT_INSTRUCTION_SEARCH_REPLACE = """
+<issue>
+{problem_statement}
+</issue>
+<code>
+{content}
+</code>
+
+Please generate *SEARCH/REPLACE* edits to fix the issue.
 
 Every *SEARCH/REPLACE* edit must use this format:
 1. ### followed by the file path
@@ -127,6 +151,46 @@ Important Instructions:
 1. Preserve Indentation: The content string must maintain the exact indentation as required by the original code. Each line of the content should be indented to match the indentation level of the surrounding code to ensure proper functionality. For example, if you would like to add the line '        print(x)', you must fully write that out, with all those spaces before the code!
 
 Wrap the corrected code in a single ```python...``` block.
+"""
+
+raw_prompt_cortexa = """You will be provided with a partial code base and an issue statement explaining a problem to resolve.
+<issue>
+{problem_statement}
+</issue>
+<code>
+{content}
+</code>
+
+Please first localize the bug based on the issue statement, and then generate *SEARCH/REPLACE* edits to fix the issue.
+
+Every *SEARCH/REPLACE* edit must use this format:
+1. ### followed by the file path
+2. The start of search block: <<<<<<< SEARCH
+3. A contiguous chunk of lines to search for in the existing source code
+4. The dividing line: =======
+5. The lines to replace into the source code
+6. The end of the replace block: >>>>>>> REPLACE
+
+Here is an example:
+
+```python
+### mathweb/flask/app.py
+<<<<<<< SEARCH
+from flask import Flask
+=======
+import math
+from flask import Flask
+>>>>>>> REPLACE
+```
+    
+Important Instructions:
+1. Preserve Indentation: The content string must maintain the exact indentation as required by the original code. Each line of the content should be indented to match the indentation level of the surrounding code to ensure proper functionality. For example, if you would like to add the line '        print(x)', you must fully write that out, with all those spaces before the code!
+
+2. Correct Format: Ensure that each line of content maintains proper indentation. For instance, if the code block is inside a function or a loop, the new content should align with that structure.
+
+Output format requirement: Please put your reasoning tokens in a separate code block, starting with <think> and ending with </think>, and the solution tokens containing the *SEARCH/REPLACE* edits in a separate code block, starting with <solution> and ending with </solution>. 
+Wrap the *SEARCH/REPLACE* edits in ```python...``` blocks. If you have multiple *SEARCH/REPLACE* edits, use a separate ```python...``` block for each one.
+<think>
 """
 
 

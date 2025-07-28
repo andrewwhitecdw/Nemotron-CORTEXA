@@ -998,7 +998,7 @@ def main():
         out_eval_file = f'{get_root_path()}/logs/{args.out_eval_file}'
         
     os.makedirs(os.path.dirname(out_eval_file), exist_ok=True)
-    assert os.path.exists(args.dataset_info_file)
+    assert os.path.exists(args.dataset_info_file), f'Dataset info file does not exist: {args.dataset_info_file}'
     instance = json.load(open(args.dataset_info_file))[args.instance_id]
     edit_file = True
     if out_inference_file and os.path.exists(out_inference_file) and os.path.isfile(out_inference_file):

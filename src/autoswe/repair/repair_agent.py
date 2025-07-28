@@ -679,6 +679,9 @@ class RepairAgent(object):
         elif edit_style == 'SEARCH_REPLACE':
             edit_format_instruction = EDIT_INSTRUCTION_SEARCH_REPLACE
             add_line_numbers = False
+        elif edit_style == 'SEARCH_REPLACE_THINKING':
+            edit_format_instruction = raw_prompt_cortexa
+            add_line_numbers = False
         else:
             raise ValueError(f'Unknown edit style: {edit_style}')
         
@@ -689,13 +692,7 @@ class RepairAgent(object):
             'system': "",
             'user': '\n'.join([
                 EDIT_PREMISE,
-                "<issue>",
-                issue_text,
-                "</issue>",
-                "<code>",
-                snippets,
-                "</code>\n",
-                edit_format_instruction
+                edit_format_instruction.format(problem_statement=issue_text, content=snippets),
             ])
         }
         
@@ -1118,8 +1115,8 @@ def create_repair_agent(solution: Dict[str, Any],
                         log_dir: str,
                         out_inference_file: str = 'summary_inference.jsonl',
                         out_eval_file: str = 'summary_eval.jsonl',
-                        max_tokens: int = 2048,
-                        max_input_tokens: int = 127950) -> RepairAgent:
+                        max_tokens: int = 4096,
+                        max_input_tokens: int = 115000) -> RepairAgent:
     """Create and configure a RepairAgent instance."""
     return RepairAgent(
         log_dir=log_dir,

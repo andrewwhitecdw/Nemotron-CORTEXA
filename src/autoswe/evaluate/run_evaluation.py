@@ -17,7 +17,7 @@ import argparse
 import logging
 from autoswe.repair.repair_agent import run_docker_eval
 from autoswe.repair.configs import get_default_candidate_solutions
-from autoswe.utils.util import get_root_path, read_problems_list
+from autoswe.utils.util import get_root_path, read_problems_list, command_exists
 from autoswe.repair.repair_gen import run_patch_generation
 from autoswe.repair.repro_test_gen import run_test_generation
 from datasets import load_dataset
@@ -52,7 +52,8 @@ def eval_task(instance, solution, mode, eval_file_name, out_inf_file, repro_test
         dataset_name_or_path=args.dataset_name_or_path,
         hostname=args.hostname,
         repro_test_dir=repro_test_dir,
-        dataset_info_file=dataset_info_file
+        dataset_info_file=dataset_info_file,
+        singularity_base_dir=args.singularity_base_dir
     )
     time.sleep(1)
     
@@ -79,7 +80,8 @@ def test_gen_thread(args, out_testgen_file, repro_test_dir):
         log_dir=os.path.abspath(args.log_dir),
         out_inference_file=os.path.basename(out_testgen_file),
         num_workers=args.num_workers_test_gen,
-        repro_test_dir=repro_test_dir
+        repro_test_dir=repro_test_dir,
+        singularity_base_dir=args.singularity_base_dir
     )
     logging.info("Test generation completed successfully")
 
@@ -104,6 +106,7 @@ def parse_arguments():
     parser.add_argument('--dataset_info_file', type=str, default='dataset_info.json', help='Dataset stored in a json file')
     parser.add_argument('--single_patch_eval', action='store_true', 
                         help='If set, run evaluation for a single patch. Otherwise, run evaluation for all candidate patches. Should be used when only one patch needs to be evaluated.')
+    parser.add_argument('--singularity_base_dir', type=str, default=f'{os.path.dirname(os.path.dirname(get_root_path()))}/singularity_images', help='Singularity base directory')
     return parser.parse_args()
 
 def main():
@@ -143,7 +146,7 @@ def main():
         
     out_inf_file = os.path.join(os.path.abspath(args.log_dir), args.out_inference_file)
     out_testgen_file = os.path.join(os.path.abspath(args.log_dir), args.out_testgen_file)
-        
+                
     # Parallel or sequential generation
     threads = []
     if args.run_patch_generation:
@@ -178,9 +181,15 @@ def main():
 
     # Prepare all (instance, solution, mode) combinations to evaluate
     eval_jobs = []
+    remaining_instances = set()
     problems_per_file = {}
     if os.path.exists(out_inf_file):
         problems_per_file[out_inf_file] = read_problems_list(out_inf_file)
+    
+    singularity_run = command_exists('singularity')
+    file_tag = ''
+    if singularity_run:
+        file_tag = '_singularity'
     for instance in instances_to_process:
         instance_id = instance['instance_id']
         for solution in candidate_solutions.values():
@@ -190,24 +199,29 @@ def main():
             if not check_patch_exists(problems_per_file.get(out_inf_file, out_inf_file), instance_id, patch_id, single_patch_eval=args.single_patch_eval, print_warning=False):
                 continue
             for mode in modes:
-                out_eval_file = os.path.join(os.path.abspath(args.log_dir), f'summary_{mode}.jsonl')
+                out_eval_file = os.path.join(os.path.abspath(args.log_dir), f'summary_{mode}{file_tag}.jsonl')
                 if os.path.exists(out_eval_file) and out_eval_file not in problems_per_file:
                     problems_per_file[out_eval_file] = read_problems_list(out_eval_file)
                 if check_patch_exists(problems_per_file.get(out_eval_file, out_eval_file), instance_id, patch_id, print_warning=True):
                     continue
                 eval_jobs.append((instance, solution, mode, os.path.basename(out_eval_file)))
+                remaining_instances.add(instance_id)
             if args.single_patch_eval:
                 break
 
+    logging.info(f'Running {len(eval_jobs)} evaluation jobs for {len(remaining_instances)} instances.')
     # Run all jobs in parallel using threads
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.num_workers_eval if hasattr(args, 'num_workers_eval') else 4) as executor:
-        futures = [executor.submit(eval_task, instance, solution, mode, out_eval_file, out_inf_file, repro_test_dir, args) 
-                   for instance, solution, mode, out_eval_file in eval_jobs]
-        for future in tqdm(concurrent.futures.as_completed(futures), total=len(futures), desc="Evaluation progress"):
-            try:
-                future.result()
-            except Exception as exc:
-                logging.error(f"Exception during evaluation: {exc}")
+        with tqdm(total=len(eval_jobs), desc="Evaluation progress") as pbar:
+            futures = [executor.submit(eval_task, instance, solution, mode, out_eval_file, out_inf_file, repro_test_dir, args)
+                    for instance, solution, mode, out_eval_file in eval_jobs]
+            for future in tqdm(concurrent.futures.as_completed(futures)):
+                try:
+                    future.result() 
+                except Exception as exc:
+                    logging.error(f"Exception during evaluation: {exc}")
+                finally:
+                    pbar.update(1)
     logging.info("Evaluation process completed")
 
 if __name__ == "__main__":

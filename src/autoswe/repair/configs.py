@@ -49,14 +49,14 @@ def get_default_candidate_solutions() -> Dict[str, Dict[str, Any]]:
     """
     return {
         '1': {'context': 'file', 'edit_style': 'SEARCH_REPLACE', 'temp': 0.0, 'model': 'deepseek-v3-0324', 'run_num': 1, 'retrieval_hits': 1},
-        # '2': {'context': 'file', 'edit_style': 'EDIT_COMMAND', 'temp': 0.0, 'model': 'deepseek-v3-0324', 'run_num': 1, 'retrieval_hits': 1},
-        # '3': {'context': 'file', 'edit_style': 'SEARCH_REPLACE', 'temp': 0.8, 'model': 'deepseek-v3-0324', 'run_num': 1, 'retrieval_hits': 1},
-        # '4': {'context': 'LA', 'edit_style': 'SEARCH_REPLACE', 'temp': 0.0, 'model': 'deepseek-v3-0324', 'run_num': 1},
-        # '5': {'context': 'LA', 'edit_style': 'EDIT_COMMAND', 'temp': 0.0, 'model': 'deepseek-v3-0324', 'run_num': 1},
-        # '6': {'context': 'LA', 'edit_style': 'SEARCH_REPLACE', 'temp': 0.8, 'model': 'deepseek-v3-0324', 'run_num': 1},
-        # '7': {'context': 'DP', 'edit_style': 'EDIT_COMMAND', 'temp': 0.8, 'model': 'deepseek-v3-0324', 'run_num': 1},
-        # '8': {'context': 'LA+DP', 'edit_style': 'EDIT_COMMAND', 'temp': 0.0, 'model': 'deepseek-v3-0324', 'run_num': 1},
-        # '9': {'context': 'LA+DP', 'edit_style': 'EDIT_COMMAND', 'temp': 0.8, 'model': 'deepseek-v3-0324', 'run_num': 1},
+        '2': {'context': 'file', 'edit_style': 'EDIT_COMMAND', 'temp': 0.0, 'model': 'deepseek-v3-0324', 'run_num': 1, 'retrieval_hits': 1},
+        '3': {'context': 'file', 'edit_style': 'SEARCH_REPLACE', 'temp': 0.8, 'model': 'deepseek-v3-0324', 'run_num': 1, 'retrieval_hits': 1},
+        '4': {'context': 'LA', 'edit_style': 'SEARCH_REPLACE', 'temp': 0.0, 'model': 'deepseek-v3-0324', 'run_num': 1},
+        '5': {'context': 'LA', 'edit_style': 'EDIT_COMMAND', 'temp': 0.0, 'model': 'deepseek-v3-0324', 'run_num': 1},
+        '6': {'context': 'LA', 'edit_style': 'SEARCH_REPLACE', 'temp': 0.8, 'model': 'deepseek-v3-0324', 'run_num': 1},
+        '7': {'context': 'DP', 'edit_style': 'EDIT_COMMAND', 'temp': 0.8, 'model': 'deepseek-v3-0324', 'run_num': 1},
+        '8': {'context': 'LA+DP', 'edit_style': 'EDIT_COMMAND', 'temp': 0.0, 'model': 'deepseek-v3-0324', 'run_num': 1},
+        '9': {'context': 'LA+DP', 'edit_style': 'EDIT_COMMAND', 'temp': 0.8, 'model': 'deepseek-v3-0324', 'run_num': 1},
     }
     
     

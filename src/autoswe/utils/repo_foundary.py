@@ -31,6 +31,7 @@ from time import sleep
 from autoswe.utils.util import (
     get_python_files,
     get_readme_files,
+    get_root_path,
     extract_signature_exclude_docstring
 )
 

@@ -79,7 +79,8 @@ def run_test_gen_for_candidate(
     repo_playground: str,
     log_dir: str,
     max_rounds: int = 3,
-    out_inference_file: str = 'summary_test_gen.jsonl'
+    out_inference_file: str = 'summary_test_gen.jsonl',
+    singularity_base_dir: str = f'{os.path.dirname(os.path.dirname(get_root_path()))}/singularity_images'
 ) -> None:
     """Run test generation process for a given solution."""
     logging.info(
@@ -141,7 +142,8 @@ def run_test_gen_for_candidate(
             mode='repro',
             dataset_name_or_path=dataset_name_or_path,
             hostname='draco-oci-login-03.cm.cluster',
-            repro_test_dir=os.path.abspath(repro_dir)
+            repro_test_dir=os.path.abspath(repro_dir),
+            singularity_base_dir=singularity_base_dir
         )
         
         max_time = 30 * 60
@@ -218,7 +220,8 @@ def generate_reproduction_tests(
     test_gen_candidates: Dict[str, Dict] = None,
     loc_log_file_map: Dict[str, str] = None,
     max_rounds: int = 3,
-    out_inference_file: str = 'summary_test_gen.jsonl'
+    out_inference_file: str = 'summary_test_gen.jsonl',
+    singularity_base_dir: str = f'{os.path.dirname(os.path.dirname(get_root_path()))}/singularity_images'
 ) -> None:
     """Main function to generate reproduction tests for a given instance."""
     if not repro_test_dir:
@@ -244,7 +247,8 @@ def generate_reproduction_tests(
                                 repo_playground=repo_playground,
                                 log_dir=log_dir,
                                 max_rounds=max_rounds,
-                                out_inference_file=out_inference_file)
+                                out_inference_file=out_inference_file,
+                                singularity_base_dir=singularity_base_dir)
         except Exception as e:
             logging.error(f"Error running test generation for {instance_id} with candidate {candidate}: {e}")
             logging.error(traceback.format_exc())
@@ -253,8 +257,7 @@ def generate_reproduction_tests(
     merge_reproduction_tests(repro_test_dir, test_gen_candidates, instance_id)
     
     
-def process_single_instance(instance, repo_playground, dataset_name_or_path, test_gen_candidates, loc_log_file_map, log_dir, out_inference_file, max_rounds, repro_test_dir):
-    generate_scripts(instance, f'{os.path.dirname(os.path.dirname(get_root_path()))}/eval_scripts')
+def process_single_instance(instance, repo_playground, dataset_name_or_path, test_gen_candidates, loc_log_file_map, log_dir, out_inference_file, max_rounds, repro_test_dir, singularity_base_dir):
     generate_reproduction_tests(
         instance=instance,
         repo_playground=repo_playground,
@@ -264,7 +267,8 @@ def process_single_instance(instance, repo_playground, dataset_name_or_path, tes
         log_dir=log_dir,
         max_rounds=max_rounds,
         out_inference_file=out_inference_file,
-        repro_test_dir=repro_test_dir
+        repro_test_dir=repro_test_dir,
+        singularity_base_dir=singularity_base_dir
     )
 
 def run_test_generation(
@@ -275,7 +279,8 @@ def run_test_generation(
     log_dir: str = None,
     out_inference_file: str = 'summary_test_gen.jsonl',
     repro_test_dir: str = None,
-    num_workers: int = 1
+    num_workers: int = 1,
+    singularity_base_dir: str = f'{os.path.dirname(os.path.dirname(get_root_path()))}/singularity_images'
 ):
     """Orchestrate test generation for multiple instances, callable from other scripts."""
     if log_dir is None:
@@ -297,6 +302,8 @@ def run_test_generation(
             return
     else:
         instances_to_process = list(dataset)
+        
+    generate_scripts(instance, f'{os.path.dirname(os.path.dirname(get_root_path()))}/eval_scripts')
 
     logging.info(f"Processing {len(instances_to_process)} instances")
     if num_workers == 1:
@@ -310,7 +317,8 @@ def run_test_generation(
                 log_dir=log_dir,
                 out_inference_file=out_inference_file,
                 max_rounds=max_rounds,
-                repro_test_dir=repro_test_dir
+                repro_test_dir=repro_test_dir,
+                singularity_base_dir=singularity_base_dir
             )
     else:
         process_func = partial(
@@ -322,7 +330,8 @@ def run_test_generation(
             log_dir=log_dir,
             out_inference_file=out_inference_file,
             max_rounds=max_rounds,
-            repro_test_dir=repro_test_dir
+            repro_test_dir=repro_test_dir,
+            singularity_base_dir=singularity_base_dir
         )
         
         with mp.Pool(processes=num_workers) as pool:
@@ -347,6 +356,7 @@ def parse_arguments():
     parser.add_argument('--out_inference_file', type=str, default='summary_test_gen.jsonl', 
                         help='Output inference file name')
     parser.add_argument('--num_workers', type=int, default=1, help='Number of parallel workers')
+    parser.add_argument('--singularity_base_dir', type=str, default=f'{os.path.dirname(os.path.dirname(get_root_path()))}/singularity_images', help='Singularity base directory')
     return parser.parse_args()
 
 
@@ -360,7 +370,8 @@ def main():
         log_dir=os.path.abspath(args.log_dir),
         repro_test_dir=args.repro_test_dir,
         out_inference_file=args.out_inference_file,
-        num_workers=args.num_workers
+        num_workers=args.num_workers,
+        singularity_base_dir=args.singularity_base_dir
     )
 
 if __name__ == '__main__':
