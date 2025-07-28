@@ -23,7 +23,6 @@ You can use [NVEmbedCode's NIM](https://build.nvidia.com/nvidia/nv-embedcode-7b-
 python -m autoswe.retrieval.embed_retrieve \
         --model_name nvidia/nv-embedcode-7b-v1 \
         --base_url https://integrate.api.nvidia.com/v1  \
-        --model_type nim \
         --log_dir ./logs \
         --repo_playground ./repos \
         --batch_size 16 \
@@ -45,48 +44,6 @@ For SWE-bench Lite and Verified sets, we generated file localization results and
 ### Entity Localization
 To obtain more granular localization results, you can use our localization agent. It uses the file ranking results from the previous step and return a list of relevant entities, such as functions and classes.
 
-```
-from autoswe.localize.localize import LocalizeAgent
-from autoswe.utils.graph import RepoGraph
-
-# specify a project directory to build a repo graph
-repo_graph = RepoGraph(project_dir)
-
-api_key = os.environ['NVIDIA_API_KEY'] # assume key stores in the env variables
-model_info = {
-    'base_url': "https://integrate.api.nvidia.com/v1",
-    'api_key': api_key,
-    'model_name': 'nvdev/meta/llama-3.3-70b-instruct',
-}
-
-# initialize a localization agent with repo_graph and model_info
-localize_agent = LocalizeAgent(
-    repo_graph,
-    model_info,
-    temperature=0,
-    max_tokens=1024,
-    streaming=False)
-
-# ordered_files is a list of file names (relative to the project directory) 
-# ranked by some method, e.g., by an embedding model.
-# You can obtain such file lists from the previous step.
-localize_agent.initialize(ordered_files)
-# query is the user input query, for SWE-bench instances, use their problem statements
-# query_id is optional for logging purposes
-# max_turn specifies how long the agent can search
-# 5 is a good default value
-direct_prompt_res, last_step_res, history = localize_agent.localize(
-    query,
-    max_turn=5,
-    query_id=query_id, 
-    debug=True,
-    task_type='bug_fix' 
-    )
-```
-`direct_prompt_res` and `last_step_res` hold first-turn and last-turn entity localization results.
-
-We provide scripts to run entity localization over SWE-bench Lite and Verified sets and evaluate precision and recall of the results.
-
 For generating entity localization results:
 
 ```bash
@@ -101,7 +58,7 @@ python -m autoswe.localize.entity_localization \
 
 `embed_results` should be the name of the file generated in the previous step. By default this agent uses the model config file at `model_config.yml`. For each model, you need to specify a url for API access, an `api_key_name` and a `model_name`. For security reason, the code would populate the actual API key value at runtime and assumes it is available via `os.environ[api_key_name]` so make sure the API key is accessible as an environment variable.
 
-Empirically we found that running entity localization with different models and temperatures, then merging their results increase the recall accuracy. You can follow the example in the src/autoswe/localize/configs.py to add more model configurations.
+Empirically we found that running entity localization with different models and temperatures, then merging their results increase the recall accuracy. You can follow the example in the `src/autoswe/localize/configs.py` to add more model configurations.
 
 To evaluate entity localization results:
 
@@ -134,7 +91,7 @@ python -m autoswe.evaluate.run_filtering  \
         --repo_playground ./repos \
         --run_normalization \
         --vote_mode llm_judge \
-        --model_name deepseek-v3 \
+        --model_name deepseek-v3-0324 \
         --dataset_name_or_path princeton-nlp/SWE-bench_Verified 
 ```
 

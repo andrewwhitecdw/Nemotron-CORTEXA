@@ -29,7 +29,12 @@ from autoswe.repair.configs import (
     get_context_file_id
 )
 from autoswe.utils.repo_foundary import create_instance_obj
-from autoswe.utils.util import get_root_path, read_problems_list
+from autoswe.utils.util import (
+    get_root_path, 
+    read_problems_list, 
+    read_config, 
+    default_config_path
+)
 from autoswe.evaluate.eval_instance import check_patch_exists
 
 logging.basicConfig(level=logging.INFO)
@@ -184,10 +189,12 @@ def run_patch_generation(
     out_inf_file = os.path.join(os.path.abspath(log_dir), out_inference_file)
     if os.path.exists(out_inf_file):
         problems_per_file[out_inf_file] = read_problems_list(out_inf_file)
+    model_config = read_config(default_config_path())
     for instance in instances_to_process:
         instance_id = instance['instance_id']
         for solution in candidate_solutions.values():
-            patch_id = f"{solution['model']}_{solution['context']}_{solution['edit_style']}_{solution['temp']}_{solution['run_num']}"
+            model_name = model_config[solution['model']]['model_name'] if solution['model'] in model_config else solution['model']
+            patch_id = f"{model_name}_{solution['context']}_{solution['edit_style']}_{solution['temp']}_{solution['run_num']}"
             if check_patch_exists(problems_per_file.get(out_inf_file, out_inf_file), instance_id, patch_id, single_patch_eval=False, print_warning=False):
                 continue
             repair_jobs.append((instance, solution))

@@ -17,7 +17,13 @@ import argparse
 import logging
 from autoswe.repair.repair_agent import run_docker_eval
 from autoswe.repair.configs import get_default_candidate_solutions
-from autoswe.utils.util import get_root_path, read_problems_list, command_exists
+from autoswe.utils.util import (
+    get_root_path, 
+    read_problems_list, 
+    command_exists, 
+    read_config, 
+    default_config_path
+)
 from autoswe.repair.repair_gen import run_patch_generation
 from autoswe.repair.repro_test_gen import run_test_generation
 from datasets import load_dataset
@@ -34,9 +40,10 @@ mp.set_start_method('spawn', force=True)
 logging.basicConfig(level=logging.INFO, 
                    format='%(asctime)s - %(levelname)s - %(message)s')
 
-def eval_task(instance, solution, mode, eval_file_name, out_inf_file, repro_test_dir, args):
+def eval_task(instance, solution, mode, eval_file_name, out_inf_file, repro_test_dir, model_config, args):
     instance_id = instance['instance_id']
-    patch_id = f"{solution['model']}_{solution['context']}_{solution['edit_style']}_{solution['temp']}_{solution['run_num']}"
+    model_name = model_config[solution['model']]['model_name'] if solution['model'] in model_config else solution['model']
+    patch_id = f"{model_name}_{solution['context']}_{solution['edit_style']}_{solution['temp']}_{solution['run_num']}"
     if args.single_patch_eval:
         patch_id = 'single_patch'
     out_eval_file = os.path.join(os.path.abspath(args.log_dir), eval_file_name)
@@ -190,10 +197,12 @@ def main():
     file_tag = ''
     if singularity_run:
         file_tag = '_singularity'
+    model_config = read_config(default_config_path())
     for instance in instances_to_process:
         instance_id = instance['instance_id']
         for solution in candidate_solutions.values():
-            patch_id = f"{solution['model']}_{solution['context']}_{solution['edit_style']}_{solution['temp']}_{solution['run_num']}"
+            model_name = model_config[solution['model']]['model_name'] if solution['model'] in model_config else solution['model']
+            patch_id = f"{model_name}_{solution['context']}_{solution['edit_style']}_{solution['temp']}_{solution['run_num']}"
             if args.single_patch_eval:
                 patch_id = 'single_patch'
             if not check_patch_exists(problems_per_file.get(out_inf_file, out_inf_file), instance_id, patch_id, single_patch_eval=args.single_patch_eval, print_warning=False):
@@ -213,7 +222,7 @@ def main():
     # Run all jobs in parallel using threads
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.num_workers_eval if hasattr(args, 'num_workers_eval') else 4) as executor:
         with tqdm(total=len(eval_jobs), desc="Evaluation progress") as pbar:
-            futures = [executor.submit(eval_task, instance, solution, mode, out_eval_file, out_inf_file, repro_test_dir, args)
+            futures = [executor.submit(eval_task, instance, solution, mode, out_eval_file, out_inf_file, repro_test_dir, model_config, args)
                     for instance, solution, mode, out_eval_file in eval_jobs]
             for future in tqdm(concurrent.futures.as_completed(futures)):
                 try:

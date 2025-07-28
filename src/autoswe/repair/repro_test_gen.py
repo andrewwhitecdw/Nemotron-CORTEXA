@@ -141,6 +141,7 @@ def run_test_gen_for_candidate(
             patch_id='',
             mode='repro',
             dataset_name_or_path=dataset_name_or_path,
+            dataset_info_file=os.path.join(os.path.abspath(log_dir), 'dataset_info.json'),
             hostname='draco-oci-login-03.cm.cluster',
             repro_test_dir=os.path.abspath(repro_dir),
             singularity_base_dir=singularity_base_dir
@@ -362,6 +363,11 @@ def parse_arguments():
 
 def main():
     args = parse_arguments()
+    dataset = load_dataset(args.dataset_name_or_path, split='test')
+    dataset_info_file = os.path.join(os.path.abspath(args.log_dir), args.dataset_info_file)
+    os.makedirs(os.path.dirname(dataset_info_file), exist_ok=True)
+    with open(dataset_info_file, 'w') as f:
+        json.dump({inst['instance_id']: inst for inst in dataset}, f)
     run_test_generation(
         instance_id=args.instance_id,
         repo_playground=args.repo_playground,

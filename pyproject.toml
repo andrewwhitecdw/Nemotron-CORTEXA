@@ -1,6 +1,6 @@
 [project]
 name = "autoswe"
-version = "0.0.5"
+version = "0.1.0"
 description = "LLM-powered Software Engineering Tool"
 authors = [
   {name = "Jialin Song", email = "jialins@nvidia.com" },
@@ -22,4 +22,6 @@ dependencies = [
     'langchain-community',
     'transformers',
     'jsonschema',
+    'unidiff',
+    'torch',
 ]

@@ -26,6 +26,7 @@ from typing import Dict, Any, NamedTuple
 import docker
 import paramiko
 import tiktoken
+import subprocess
 from filelock import FileLock
 from docker.errors import ImageNotFound, APIError, DockerException
 
@@ -231,6 +232,25 @@ def _get_docker_image_name(instance_id):
     docker_instance_id = instance_id.replace('__', '_1776_')
     return f'docker.io/swebench/sweb.eval.x86_64.{docker_instance_id}'
 
+def _run_singularity_job(singularity_image_path, command, work_dir, out_eval_file):
+    """Run evaluation using singularity."""
+    singularity_command = (f"singularity exec --writable-tmpfs --bind {work_dir}:{work_dir} "
+                           f"--bind {os.path.dirname(out_eval_file)}:{os.path.dirname(out_eval_file)} "
+                           f"--bind {get_root_path()}:{get_root_path()} "
+                           f"--bind {os.path.dirname(os.path.dirname(get_root_path()))}:{os.path.dirname(os.path.dirname(get_root_path()))} "
+                           f"{singularity_image_path} "
+                           f"bash -c 'pip install filelock && {command}'")
+
+    process = subprocess.run(
+        singularity_command,
+        shell=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        stdin=subprocess.DEVNULL,
+        check=True
+    )
+    return process
+
 
 def _run_slurm_job(instance_id, docker_image, command, hostname):
     """Run evaluation using SLURM job submission."""
@@ -304,6 +324,11 @@ def _run_docker_container(client, image_key, command, out_eval_file, max_retries
     raise RuntimeError(f"Failed to start container after {max_retries} attempts for image: {image_key}")
 
 
+def get_singularity_image_path(instance_id, singularity_base_dir):
+    """Get the singularity image path for the given instance."""
+    docker_instance_id = instance_id.replace('__', '_1776_')
+    return f'{singularity_base_dir}/sweb.eval.x86_64.{docker_instance_id}.sif'
+
 def run_docker_eval(work_dir,
                     instance_id,
                     out_inf_file,
@@ -314,7 +339,8 @@ def run_docker_eval(work_dir,
                     dataset_name_or_path='princeton-nlp/SWE-bench_Verified',
                     hostname='draco-oci-login-03.cm.cluster',
                     repro_test_dir=f'{os.path.dirname(os.path.dirname(get_root_path()))}/reproduction_tests/agentless',
-                    max_docker_retries=3):
+                    max_docker_retries=3,
+                    singularity_base_dir=f'{os.path.dirname(os.path.dirname(get_root_path()))}/singularity_images'):
     """Run docker evaluation.
     
     instance_id: evaluation instance id.
@@ -326,8 +352,16 @@ def run_docker_eval(work_dir,
                                  patch_id, out_inf_file, out_eval_file, mode, repro_test_dir, dataset_info_file)
     
     slurm_run = command_exists('submit_job')
+    singularity_run = command_exists('singularity')
     docker_image = _get_docker_image_name(instance_id)
     
+    if singularity_run:
+        singularity_image_path = get_singularity_image_path(instance_id, singularity_base_dir)
+        if not os.path.exists(singularity_image_path):
+            logging.warning(f'Singularity image not found: {singularity_image_path}. Running docker instead.')
+        else:
+            return _run_singularity_job(singularity_image_path, command, work_dir, out_eval_file)
+        
     if slurm_run:
         return _run_slurm_job(instance_id, docker_image, command, hostname)
     else:
@@ -1121,7 +1155,6 @@ def create_repair_agent(solution: Dict[str, Any],
     return RepairAgent(
         log_dir=log_dir,
         repair_model_info=read_config(default_config_path())[solution['model']],
-        temperature=solution['temp'],
         max_tokens=max_tokens,
         out_inference_file=out_inference_file,
         out_eval_file=out_eval_file,
