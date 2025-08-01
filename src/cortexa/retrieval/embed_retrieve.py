@@ -24,7 +24,7 @@ import numpy as np
 from openai import OpenAI
 import argparse
 
-from autoswe.utils.util import (
+from cortexa.utils.util import (
     get_root_path,
     remove_duplicates,
     get_golden_patch_files,
@@ -32,7 +32,7 @@ from autoswe.utils.util import (
     write_pickle,
     is_test
 )
-from autoswe.utils.repo_foundary import (
+from cortexa.utils.repo_foundary import (
     create_instance_obj,
     repo_to_folder_name
 )

@@ -15,24 +15,24 @@
 
 import argparse
 import logging
-from autoswe.repair.repair_agent import run_docker_eval
-from autoswe.repair.configs import get_default_candidate_solutions
-from autoswe.utils.util import (
+from cortexa.repair.repair_agent import run_docker_eval
+from cortexa.repair.configs import get_default_candidate_solutions
+from cortexa.utils.util import (
     get_root_path, 
     read_problems_list, 
     command_exists, 
     read_config, 
     default_config_path
 )
-from autoswe.repair.repair_gen import run_patch_generation
-from autoswe.repair.repro_test_gen import run_test_generation
+from cortexa.repair.repair_gen import run_patch_generation
+from cortexa.repair.repro_test_gen import run_test_generation
 from datasets import load_dataset
 from tqdm import tqdm
 import time
 import os
 import json
-from autoswe.evaluate.eval_instance import check_patch_exists
-from autoswe.evaluate.eval_util import generate_scripts
+from cortexa.evaluate.eval_instance import check_patch_exists
+from cortexa.evaluate.eval_util import generate_scripts
 import concurrent.futures
 import multiprocessing as mp
 mp.set_start_method('spawn', force=True) 

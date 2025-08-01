@@ -22,20 +22,20 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from datasets import load_dataset
 from tqdm import tqdm
 
-from autoswe.repair.repair_agent import create_repair_agent
-from autoswe.repair.configs import (
+from cortexa.repair.repair_agent import create_repair_agent
+from cortexa.repair.configs import (
     get_default_candidate_solutions,
     get_default_loc_log_file_map,
     get_context_file_id
 )
-from autoswe.utils.repo_foundary import create_instance_obj
-from autoswe.utils.util import (
+from cortexa.utils.repo_foundary import create_instance_obj
+from cortexa.utils.util import (
     get_root_path, 
     read_problems_list, 
     read_config, 
     default_config_path
 )
-from autoswe.evaluate.eval_instance import check_patch_exists
+from cortexa.evaluate.eval_instance import check_patch_exists
 
 logging.basicConfig(level=logging.INFO)
 

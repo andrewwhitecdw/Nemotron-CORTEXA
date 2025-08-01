@@ -29,13 +29,13 @@ from datasets import load_dataset
 import traceback
 from tqdm import tqdm
 
-from autoswe.utils.util import stream_jsonl, write_jsonl, get_root_path, read_problems, read_jsonl
-from autoswe.utils.graph import RepoGraph
-from autoswe.localize.localize import LocalizeAgent, load_retrieval
+from cortexa.utils.util import stream_jsonl, write_jsonl, get_root_path, read_problems, read_jsonl
+from cortexa.utils.graph import RepoGraph
+from cortexa.localize.localize import LocalizeAgent, load_retrieval
 
-from autoswe.evaluate.extract_oracle import parse_diff_for_filenames_and_lines_and_new_entities
-from autoswe.utils.preprocess_input import get_edited_entities_name
-from autoswe.utils.repo_foundary import create_instance_obj
+from cortexa.evaluate.extract_oracle import parse_diff_for_filenames_and_lines_and_new_entities
+from cortexa.utils.preprocess_input import get_edited_entities_name
+from cortexa.utils.repo_foundary import create_instance_obj
 
 logging.basicConfig(level=logging.INFO)
 

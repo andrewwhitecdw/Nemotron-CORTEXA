@@ -28,7 +28,7 @@ from enum import Enum
 from typing import Union, Dict, Any
 from time import sleep
 
-from autoswe.utils.util import (
+from cortexa.utils.util import (
     get_python_files,
     get_readme_files,
     get_root_path,

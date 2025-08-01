@@ -18,18 +18,18 @@ import os
 import stat
 from filelock import FileLock
 
-from autoswe.utils.util import (
+from cortexa.utils.util import (
     extract_filenames, 
     get_root_path,
 )
 
-from autoswe.utils.repo_foundary import (
+from cortexa.utils.repo_foundary import (
     bash_script_content,
     default_base_test_content,
     repo_list,
 )
 
-from autoswe.evaluate.eval_instance import get_bash_file_path
+from cortexa.evaluate.eval_instance import get_bash_file_path
 
 from datasets import load_dataset
 

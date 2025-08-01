@@ -18,7 +18,7 @@ import subprocess
 import threading
 from pylsp_jsonrpc.streams import JsonRpcStreamReader, JsonRpcStreamWriter
 from pathlib import Path
-import autoswe
+import cortexa
 import os
 
 class LSPClient:
@@ -111,7 +111,7 @@ class LSPClient:
         self.server_process.wait()
 
 def get_root_path():
-    return str(Path(autoswe.__file__).resolve().parent)
+    return str(Path(cortexa.__file__).resolve().parent)
 
 # Example usage
 if __name__ == "__main__":

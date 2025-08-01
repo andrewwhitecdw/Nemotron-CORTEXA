@@ -1,5 +1,5 @@
 [project]
-name = "autoswe"
+name = "cortexa"
 version = "0.1.0"
 description = "LLM-powered Software Engineering Tool"
 authors = [
@@ -24,4 +24,5 @@ dependencies = [
     'jsonschema',
     'unidiff',
     'torch',
+    'paramiko'
 ]

@@ -17,7 +17,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 import logging
 
-from autoswe.utils.repo_foundary import create_repo_instance
+from cortexa.utils.repo_foundary import create_repo_instance
 logging.basicConfig(level=logging.INFO)
 import os
 import pickle
@@ -27,11 +27,11 @@ from tqdm import tqdm
 
 from datasets import load_dataset
 
-from autoswe.utils.util import get_root_path, write_jsonl, default_config_path
-from autoswe.utils.graph import RepoGraph
-from autoswe.localize.localize import LocalizeAgent, load_retrieval
-from autoswe.evaluate.localization_eval import extract_localization_results, convert_entity_format, merge_entity_localization_results
-from autoswe.localize.configs import get_default_entity_localization_model_config
+from cortexa.utils.util import get_root_path, write_jsonl, default_config_path
+from cortexa.utils.graph import RepoGraph
+from cortexa.localize.localize import LocalizeAgent, load_retrieval
+from cortexa.evaluate.localization_eval import extract_localization_results, convert_entity_format, merge_entity_localization_results
+from cortexa.localize.configs import get_default_entity_localization_model_config
 
 CORTEXA_RETRIEVAL_F = f'{get_root_path()}/retrieval/files/cortexa_all_llmsummary_ordered_files.pickle'
 RET_MAP = {

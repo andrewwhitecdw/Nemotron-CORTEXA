@@ -19,16 +19,16 @@ import re
 from datasets import load_dataset
 from tqdm import tqdm
 
-from autoswe.utils.repo_foundary import (
+from cortexa.utils.repo_foundary import (
     create_instance_obj,
     repo_to_top_folder
 )
-from autoswe.utils.util import (
+from cortexa.utils.util import (
     write_jsonl,
     get_golden_patch_files,
     get_root_path
 )
-from autoswe.utils.preprocess_input import (
+from cortexa.utils.preprocess_input import (
     get_edited_entities_name, 
     find_matching_line
 )

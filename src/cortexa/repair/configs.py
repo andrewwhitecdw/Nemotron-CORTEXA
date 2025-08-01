@@ -14,7 +14,7 @@
 # limitations under the License.
 
 from typing import Dict, Any
-from autoswe.utils.util import get_root_path
+from cortexa.utils.util import get_root_path
 
 def get_context_file_id(context_type: str) -> str:
     """Get the context file ID based on context type."""

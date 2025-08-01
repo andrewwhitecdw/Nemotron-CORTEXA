@@ -16,11 +16,11 @@
 from collections import OrderedDict
 from bisect import bisect_left, bisect_right
 import copy
-from autoswe.utils.util import (
+from cortexa.utils.util import (
     get_golden_patch_files, 
     parse_diff_for_filenames_and_starting_lines
 )
-from autoswe.utils.repo_foundary import repo_to_top_folder
+from cortexa.utils.repo_foundary import repo_to_top_folder
 
 ''' content_map style:
 content_map = {file: context} if context == 'ALL', it means include all that

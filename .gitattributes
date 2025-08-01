@@ -1,8 +1,8 @@
 logs/swebench_lite_info/agentless_regression.jsonl filter=lfs diff=lfs merge=lfs -text
 logs/swebench_verified_info/agentless_regression.jsonl filter=lfs diff=lfs merge=lfs -text
 logs/agentless_regression_merged.jsonl filter=lfs diff=lfs merge=lfs -text
-src/autoswe/retrieval/files/cortexa_lite_llmsummary_ordered_files.pickle filter=lfs diff=lfs merge=lfs
-src/autoswe/retrieval/files/cortexa_verified_llmsummary_ordered_files.pickle filter=lfs diff=lfs merge=lfs
-src/autoswe/logs/* filter=lfs diff=lfs merge=lfs -text
-src/autoswe/retrieval/files/cortexa_all_llmsummary_LA_test_entity.jsonl filter=lfs diff=lfs merge=lfs -text
-src/autoswe/retrieval/files/cortexa_all_llmsummary_verified_oracle_test_entity.jsonl filter=lfs diff=lfs merge=lfs -text
+src/cortexa/retrieval/files/cortexa_lite_llmsummary_ordered_files.pickle filter=lfs diff=lfs merge=lfs
+src/cortexa/retrieval/files/cortexa_verified_llmsummary_ordered_files.pickle filter=lfs diff=lfs merge=lfs
+src/cortexa/logs/* filter=lfs diff=lfs merge=lfs -text
+src/cortexa/retrieval/files/cortexa_all_llmsummary_LA_test_entity.jsonl filter=lfs diff=lfs merge=lfs -text
+src/cortexa/retrieval/files/cortexa_all_llmsummary_verified_oracle_test_entity.jsonl filter=lfs diff=lfs merge=lfs -text

@@ -21,9 +21,9 @@ import pickle
 import re
 import time
 
-from autoswe.localize.prompts import PROMPTS_DICT, SUMMARIZE_ISSUE
-from autoswe.utils.graph import CodeSnippet
-from autoswe.utils.util import get_lines_from_file, get_model_client, generate_response
+from cortexa.localize.prompts import PROMPTS_DICT, SUMMARIZE_ISSUE
+from cortexa.utils.graph import CodeSnippet
+from cortexa.utils.util import get_lines_from_file, get_model_client, generate_response
 
 
 logging.basicConfig(level=logging.INFO)

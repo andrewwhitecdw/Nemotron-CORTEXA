@@ -32,7 +32,7 @@ from multiprocessing import Pool
 from pathlib import Path
 import pickle
 import yaml
-import autoswe
+import cortexa
 import difflib
 import shutil
 
@@ -103,7 +103,7 @@ def get_lines_from_file(file_name, start_line=-1, end_line=-1, include_lineno=Fa
 
 
 def get_root_path():
-    return str(Path(autoswe.__file__).resolve().parent)
+    return str(Path(cortexa.__file__).resolve().parent)
 
 def generate_random_string(length=12):
     """Generate a random string with the given length."""

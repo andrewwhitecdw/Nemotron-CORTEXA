@@ -26,24 +26,24 @@ import copy
 from collections import defaultdict
 import pickle
 from copy import deepcopy
-from autoswe.utils.util import (
+from cortexa.utils.util import (
     read_problems_list,
     extract_python_blocks,
     write_pickle,
     get_root_path
 )
 
-from autoswe.utils.repo_foundary import (
+from cortexa.utils.repo_foundary import (
     get_instance,
     create_instance_obj
 )
 
-from autoswe.utils.postprocess_results import (
+from cortexa.utils.postprocess_results import (
     apply_patch,
     check_and_fix_indentation
 )
 
-from autoswe.repair.repair_agent import create_repair_agent
+from cortexa.repair.repair_agent import create_repair_agent
 
 
 

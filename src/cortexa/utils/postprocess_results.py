@@ -25,11 +25,11 @@ import subprocess
 import tempfile
 import stat
 
-from autoswe.utils.util import (
+from cortexa.utils.util import (
     extract_python_blocks,
     extract_filenames
 )
-from autoswe.utils.repo_foundary import (
+from cortexa.utils.repo_foundary import (
     repo_to_top_folder,
     bash_script_content
 )

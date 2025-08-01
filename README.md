@@ -16,11 +16,11 @@ pip install -e .
 There are two steps in code localization: file localization and entity localization.
 
 ### File Localization
-For file localization, refer to `src/autoswe/retrieval/embed_retrieve.py` for an example.
+For file localization, refer to `src/cortexa/retrieval/embed_retrieve.py` for an example.
 
 You can use [NVEmbedCode's NIM](https://build.nvidia.com/nvidia/nv-embedcode-7b-v1) to run the retrieval:
 ```bash
-python -m autoswe.retrieval.embed_retrieve \
+python -m cortexa.retrieval.embed_retrieve \
         --model_name nvidia/nv-embedcode-7b-v1 \
         --base_url https://integrate.api.nvidia.com/v1  \
         --log_dir ./logs \
@@ -33,13 +33,13 @@ python -m autoswe.retrieval.embed_retrieve \
 ```
 You can measure the accuracy of retrieval by running:
 ```bash
-python -m autoswe.retrieval.file_retrieval_eval \
+python -m cortexa.retrieval.file_retrieval_eval \
         --log_dir ./logs \
         --target_set verified \
         --query_type llmsummary
 ```
 
-For SWE-bench Lite and Verified sets, we generated file localization results and made them available at `src/autoswe/retrieval/files/cortexa_all_llmsummary_ordered_files.pickle`. The pickle file contains a dictionary with 707 instances results (the union of the Lite and Verified set). You can access each instance result with its instance id. Each result is a tuple of two elements. The first one is the file list ranking according to our NVEmbedCode model and the second is the list of oracle files, i.e., the list of files modified in the correct patch provided in the dataset. 
+For SWE-bench Lite and Verified sets, we generated file localization results and made them available at `src/cortexa/retrieval/files/cortexa_all_llmsummary_ordered_files.pickle`. The pickle file contains a dictionary with 707 instances results (the union of the Lite and Verified set). You can access each instance result with its instance id. Each result is a tuple of two elements. The first one is the file list ranking according to our NVEmbedCode model and the second is the list of oracle files, i.e., the list of files modified in the correct patch provided in the dataset. 
 
 ### Entity Localization
 To obtain more granular localization results, you can use our localization agent. It uses the file ranking results from the previous step and return a list of relevant entities, such as functions and classes.
@@ -47,7 +47,7 @@ To obtain more granular localization results, you can use our localization agent
 For generating entity localization results:
 
 ```bash
-python -m autoswe.localize.entity_localization \
+python -m cortexa.localize.entity_localization \
        --log_dir ./logs \
        --repo_playground ./repos \
        --num_turns 5 \
@@ -58,22 +58,22 @@ python -m autoswe.localize.entity_localization \
 
 `embed_results` should be the name of the file generated in the previous step. By default this agent uses the model config file at `model_config.yml`. For each model, you need to specify a url for API access, an `api_key_name` and a `model_name`. For security reason, the code would populate the actual API key value at runtime and assumes it is available via `os.environ[api_key_name]` so make sure the API key is accessible as an environment variable.
 
-Empirically we found that running entity localization with different models and temperatures, then merging their results increase the recall accuracy. You can follow the example in the `src/autoswe/localize/configs.py` to add more model configurations.
+Empirically we found that running entity localization with different models and temperatures, then merging their results increase the recall accuracy. You can follow the example in the `src/cortexa/localize/configs.py` to add more model configurations.
 
 To evaluate entity localization results:
 
-```python src/autoswe/localize/entity_localization_eval.py --loc_f=LOC_RES_F --target_set=verified```
+```python src/cortexa/localize/entity_localization_eval.py --loc_f=LOC_RES_F --target_set=verified```
 
-The `LOC_RES_F` needs to be a `jsonl` file following format in `src/autoswe/retrieval/files/cortexa_all_llmsummary_LA_DP_entity.jsonl`. The previous script will produce three `jsonl` files in this format, for direct prompt, localization agent and merged results.
+The `LOC_RES_F` needs to be a `jsonl` file following format in `src/cortexa/retrieval/files/cortexa_all_llmsummary_LA_DP_entity.jsonl`. The previous script will produce three `jsonl` files in this format, for direct prompt, localization agent and merged results.
 
-Modify the `get_default_loc_log_file_map` of the file `src/autoswe/repair/config.py` with the results of the previous two stages. By default, it reads our pre-processed retrieved files and entities. This file also defined the candidates for how to generate the patches and reproduction tests. If you want to try other candidates, modify their respective functions.
+Modify the `get_default_loc_log_file_map` of the file `src/cortexa/repair/config.py` with the results of the previous two stages. By default, it reads our pre-processed retrieved files and entities. This file also defined the candidates for how to generate the patches and reproduction tests. If you want to try other candidates, modify their respective functions.
 
 ## Repair Stage
 In the repair stage, we generate patches and reproduction tests. We then run the patches through the generated tests and final utittests. The final unittests results are only used for final reporting of the resolution rate. Finally, we filter them based on the results of the reproduction tests and output a single patch for each instance.
 
 To run the patch generation, test generation, and the evaluation run the following:
 ```bash
-python -m autoswe.evaluate.run_evaluation  \
+python -m cortexa.evaluate.run_evaluation  \
         --repro_test_dir ./repro_tests/merged \
         --repo_playground ./repos \
         --log_dir ./logs \
@@ -86,7 +86,7 @@ python -m autoswe.evaluate.run_evaluation  \
 
 Once the previous step is done, run the following command to filter the generated patches:
 ```bash
-python -m autoswe.evaluate.run_filtering  \
+python -m cortexa.evaluate.run_filtering  \
         --log_dir ./logs \
         --repo_playground ./repos \
         --run_normalization \
@@ -104,7 +104,7 @@ We use reproduction tests to filter patch candidates.
 Run
 
 ```bash
-python -m autoswe.repair.repro_test_gen \
+python -m cortexa.repair.repro_test_gen \
        --log_dir ./logs \
        --out_inference_file summary_test_gen.jsonl \
        --repro_test_dir ./reproduction_tests \
@@ -119,7 +119,7 @@ python -m autoswe.repair.repro_test_gen \
 Run 
 
 ```bash
-python -m autoswe.repair.repair_gen \
+python -m cortexa.repair.repair_gen \
        --log_dir ./logs \
        --out_inference_file summary_inference.jsonl \
        --repo_playground ./repos \
@@ -133,7 +133,7 @@ You can evaluate the generated patches with the generated reproduction tests and
 Afterwards, run
 
 ```bash
-python -m autoswe.evaluate.run_evaluation  \
+python -m cortexa.evaluate.run_evaluation  \
         --repro_test_dir ./repro_tests/merged \
         --modes eval,repro \
         --log_dir ./logs \
@@ -145,7 +145,7 @@ python -m autoswe.evaluate.run_evaluation  \
 If you wish to run the final evaluation for only one patch per instance irrespective of the previous patch and test generations, run
 
 ```bash
-python -m autoswe.evaluate.run_evaluation  \
+python -m cortexa.evaluate.run_evaluation  \
         --modes eval \
         --log_dir ./logs \
         --out_inference_file summary_inference.jsonl \

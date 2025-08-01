@@ -17,8 +17,8 @@ import argparse
 import logging
 import os
 import json
-from autoswe.evaluate.filter_solution import apply_filtering
-from autoswe.utils.util import get_root_path, read_problems_list
+from cortexa.evaluate.filter_solution import apply_filtering
+from cortexa.utils.util import get_root_path, read_problems_list
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, 

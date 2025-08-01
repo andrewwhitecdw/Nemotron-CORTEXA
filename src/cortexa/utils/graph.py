@@ -17,13 +17,14 @@ import os
 import pickle
 import networkx as nx
 from tree_sitter import Language, Parser, Query
+from tree_sitter import QueryCursor
 import tree_sitter_python as tspython
 PY_LANGUAGE = Language(tspython.language())
 
 from typing import NamedTuple
 
-from autoswe.utils.lsp import LSPClient
-from autoswe.utils.util import get_lines_from_file, extract_signature_exclude_docstring
+from cortexa.utils.lsp import LSPClient
+from cortexa.utils.util import get_lines_from_file, extract_signature_exclude_docstring
 
 class Point(NamedTuple):
     row: int
@@ -788,7 +789,7 @@ class RepoGraph(object):
                     code = f.read()
 
                 tree = self.parser.parse(bytes(code, "utf8"))
-                captures = query.captures(tree.root_node)
+                captures = QueryCursor(query).captures(tree.root_node)
                 if 'lhs' not in captures:
                     return []
                 

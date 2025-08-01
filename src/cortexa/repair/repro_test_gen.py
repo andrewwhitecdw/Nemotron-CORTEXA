@@ -24,23 +24,23 @@ from typing import Dict, Any, Optional
 from datasets import load_dataset
 from tqdm import tqdm
 import traceback
-from autoswe.repair.repair_agent import (
+from cortexa.repair.repair_agent import (
     run_docker_eval,
     create_repair_agent
 )
-from autoswe.utils.util import (
+from cortexa.utils.util import (
     get_root_path, 
     read_problems, 
     write_jsonl, 
     create_patch_from_code
 )
-from autoswe.repair.configs import (
+from cortexa.repair.configs import (
     get_default_test_gen_candidates, 
     get_default_loc_log_file_map
 )
-from autoswe.evaluate.eval_instance import extract_test_exit_code
-from autoswe.utils.repo_foundary import create_instance_obj
-from autoswe.evaluate.eval_util import generate_scripts
+from cortexa.evaluate.eval_instance import extract_test_exit_code
+from cortexa.utils.repo_foundary import create_instance_obj
+from cortexa.evaluate.eval_util import generate_scripts
 
 def get_context_file_id(context_type: str) -> str:
     """Get the context file ID based on context type."""

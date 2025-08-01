@@ -31,16 +31,16 @@ from filelock import FileLock
 from docker.errors import ImageNotFound, APIError, DockerException
 
 
-from autoswe.evaluate.eval_util import run_command, get_job_info
-from autoswe.repair.prompts import *
-from autoswe.utils.postprocess_results import (
+from cortexa.evaluate.eval_util import run_command, get_job_info
+from cortexa.repair.prompts import *
+from cortexa.utils.postprocess_results import (
     apply_patch,
     check_and_fix_indentation,
     extract_llm_choice
 )
-from autoswe.utils.preprocess_input import create_code_context
-from autoswe.utils.repo_foundary import create_instance_obj
-from autoswe.utils.util import (
+from cortexa.utils.preprocess_input import create_code_context
+from cortexa.utils.repo_foundary import create_instance_obj
+from cortexa.utils.util import (
     generate_response,
     get_model_client,
     extract_python_blocks,

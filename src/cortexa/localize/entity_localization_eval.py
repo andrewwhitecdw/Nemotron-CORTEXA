@@ -15,8 +15,8 @@
 
 import argparse
 
-from autoswe.utils.util import get_root_path
-from autoswe.evaluate.localization_eval import print_precision_recall, eval_localization
+from cortexa.utils.util import get_root_path
+from cortexa.evaluate.localization_eval import print_precision_recall, eval_localization
 
 LITE_ENTITY_ORACLE = f'{get_root_path()}/../../logs/swebench_lite_info/instance_content_map_oracle_entity_checked.jsonl'
 VERIFIED_ENTITY_ORACLE = f'{get_root_path()}/../../logs/swebench_verified_info/instance_content_map_oracle_entity.jsonl'
