@@ -303,8 +303,9 @@ def run_test_generation(
             return
     else:
         instances_to_process = list(dataset)
-        
-    generate_scripts(instance, f'{os.path.dirname(os.path.dirname(get_root_path()))}/eval_scripts')
+    
+    for instance in tqdm(instances_to_process, desc="Generating eval scripts"):
+        generate_scripts(instance, f'{os.path.dirname(os.path.dirname(get_root_path()))}/eval_scripts')
 
     logging.info(f"Processing {len(instances_to_process)} instances")
     if num_workers == 1:
@@ -364,7 +365,7 @@ def parse_arguments():
 def main():
     args = parse_arguments()
     dataset = load_dataset(args.dataset_name_or_path, split='test')
-    dataset_info_file = os.path.join(os.path.abspath(args.log_dir), args.dataset_info_file)
+    dataset_info_file = os.path.join(os.path.abspath(args.log_dir), 'dataset_info.json')
     os.makedirs(os.path.dirname(dataset_info_file), exist_ok=True)
     with open(dataset_info_file, 'w') as f:
         json.dump({inst['instance_id']: inst for inst in dataset}, f)

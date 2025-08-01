@@ -146,6 +146,10 @@ def main():
         instances_to_process = list(dataset)
     logging.info(f"Processing {len(instances_to_process)} instances")
 
+    # Generate scripts for all instances first (to avoid race conditions)
+    for instance in tqdm(instances_to_process, desc="Generating eval scripts"):
+        generate_scripts(instance, f'{os.path.dirname(os.path.dirname(get_root_path()))}/eval_scripts')
+
     if args.repro_test_dir is None:
         repro_test_dir = f"{os.path.dirname(os.path.dirname(work_dir))}/reproduction_tests/merged"
     else:
@@ -181,11 +185,6 @@ def main():
     logging.info(f"Using reproduction test directory: {repro_test_dir}")
 
     # Only start evaluation after generation steps are done
-
-    # Generate scripts for all instances first (to avoid race conditions)
-    for instance in tqdm(instances_to_process, desc="Generating eval scripts"):
-        generate_scripts(instance, f'{os.path.dirname(os.path.dirname(get_root_path()))}/eval_scripts')
-
     # Prepare all (instance, solution, mode) combinations to evaluate
     eval_jobs = []
     remaining_instances = set()
