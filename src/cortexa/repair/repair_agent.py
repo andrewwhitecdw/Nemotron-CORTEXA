@@ -714,7 +714,7 @@ class RepairAgent(object):
             edit_format_instruction = EDIT_INSTRUCTION_SEARCH_REPLACE
             add_line_numbers = False
         elif edit_style == 'SEARCH_REPLACE_THINKING':
-            edit_format_instruction = raw_prompt_cortexa
+            edit_format_instruction = EDIT_INSTRUCTION_SEARCH_REPLACE_THINKING
             add_line_numbers = False
         else:
             raise ValueError(f'Unknown edit style: {edit_style}')

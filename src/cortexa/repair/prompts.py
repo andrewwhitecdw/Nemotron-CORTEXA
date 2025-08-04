@@ -153,7 +153,7 @@ Important Instructions:
 Wrap the corrected code in a single ```python...``` block.
 """
 
-raw_prompt_cortexa = """You will be provided with a partial code base and an issue statement explaining a problem to resolve.
+EDIT_INSTRUCTION_SEARCH_REPLACE_THINKING = """
 <issue>
 {problem_statement}
 </issue>
