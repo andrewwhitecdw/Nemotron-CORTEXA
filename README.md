@@ -16,9 +16,9 @@ pip install -e .
 There are two steps in code localization: file localization and entity localization.
 
 ### File Localization
-For file localization, refer to `src/cortexa/retrieval/embed_retrieve.py` for an example.
+We have developed, NV-EmbedCode, a code embedding model that specializes in mapping bug descriptions to faulty codes. The model is available on [HuggingFace](https://huggingface.co/nvidia/NV-EmbedCode-7b-v1) and as a [NIM]((https://build.nvidia.com/nvidia/nv-embedcode-7b-v1)).
 
-You can use [NVEmbedCode's NIM](https://build.nvidia.com/nvidia/nv-embedcode-7b-v1) to run the retrieval:
+The following command runs the file localization using [NV-EmbedCode's NIM](https://build.nvidia.com/nvidia/nv-embedcode-7b-v1):
 ```bash
 python -m cortexa.retrieval.embed_retrieve \
         --model_name nvidia/nv-embedcode-7b-v1 \
@@ -27,19 +27,21 @@ python -m cortexa.retrieval.embed_retrieve \
         --repo_playground ./repos \
         --batch_size 16 \
         --max_length 450 \
-        --target_set verified \
+        --dataset_name_or_path princeton-nlp/SWE-bench_Verified \
         --query_type llmsummary \
         --instance_id astropy__astropy-12907
 ```
+The instance_id argument accepts a comma-separated list of instances to run. To run the entire benchmark, omit the argument entirely. 
+
 You can measure the accuracy of retrieval by running:
 ```bash
 python -m cortexa.retrieval.file_retrieval_eval \
         --log_dir ./logs \
-        --target_set verified \
+        --dataset_name_or_path princeton-nlp/SWE-bench_Verified \
         --query_type llmsummary
 ```
 
-For SWE-bench Lite and Verified sets, we generated file localization results and made them available at `src/cortexa/retrieval/files/cortexa_all_llmsummary_ordered_files.pickle`. The pickle file contains a dictionary with 707 instances results (the union of the Lite and Verified set). You can access each instance result with its instance id. Each result is a tuple of two elements. The first one is the file list ranking according to our NVEmbedCode model and the second is the list of oracle files, i.e., the list of files modified in the correct patch provided in the dataset. 
+For SWE-bench Lite and Verified sets, we generated file localization results and made them available at `src/cortexa/retrieval/files/cortexa_all_llmsummary_ordered_files.pickle`. The pickle file contains a dictionary with 707 instances results (the union of the Lite and Verified set). You can access the result for each instance using its instance id. Each result is a tuple with two elements: the first is the ranked list of files predicted by our NV-EmbedCode model, and the second is the list of files that were modified in the golden patch from the dataset.
 
 ### Entity Localization
 To obtain more granular localization results, you can use our localization agent. It uses the file ranking results from the previous step and return a list of relevant entities, such as functions and classes.
@@ -71,7 +73,9 @@ Modify the `get_default_loc_log_file_map` of the file `src/cortexa/repair/config
 ## Repair Stage
 In the repair stage, we generate patches and reproduction tests. We then run the patches through the generated tests and final utittests. The final unittests results are only used for final reporting of the resolution rate. Finally, we filter them based on the results of the reproduction tests and output a single patch for each instance.
 
-To run the patch generation, test generation, and the evaluation run the following:
+The agent uses the OpenAI API to run the models and reads model details from the `model_config.yml` file. You can configure each patch and test generation candidates in `src/cortexa/repair/configs.py`.
+
+To run the patch generation, test generation, and the evaluation use the following command. It optionally accepts `--instance_id` with a comma-separated instance IDs if you wish to run a subset. To run the entire benchmark, omit the `--instance_id` argument entirely. 
 ```bash
 python -m cortexa.evaluate.run_evaluation  \
         --repro_test_dir ./repro_tests/merged \
@@ -79,6 +83,9 @@ python -m cortexa.evaluate.run_evaluation  \
         --log_dir ./logs \
         --run_patch_generation \
         --run_test_generation \
+        --num_workers_patch_gen 2 \
+        --num_workers_test_gen 2 \
+        --num_workers_eval 4 \
         --modes eval,repro \
         --dataset_name_or_path princeton-nlp/SWE-bench_Verified \
         --instance_id astropy__astropy-12907
@@ -109,6 +116,7 @@ python -m cortexa.repair.repro_test_gen \
        --out_inference_file summary_test_gen.jsonl \
        --repro_test_dir ./reproduction_tests \
        --max_round 3 \
+       --num_workers 2 \
        --repo_playground ./repos \
        --dataset_name_or_path princeton-nlp/SWE-bench_Verified \
        --instance_id astropy__astropy-12907
@@ -122,15 +130,16 @@ Run
 python -m cortexa.repair.repair_gen \
        --log_dir ./logs \
        --out_inference_file summary_inference.jsonl \
+       --num_workers 2 \
        --repo_playground ./repos \
        --dataset_name_or_path princeton-nlp/SWE-bench_Verified \
        --instance_id astropy__astropy-12907
 ``` 
 
 ### Evaluation
-You can evaluate the generated patches with the generated reproduction tests and the final SWE-bench unittests. It optionally accepts `--instance_id` with a comma-separated instance IDs if you wish to run a subset.
+You can evaluate the generated patches with the generated reproduction tests and the final SWE-bench unittests. 
 
-Afterwards, run
+Run
 
 ```bash
 python -m cortexa.evaluate.run_evaluation  \
@@ -138,6 +147,7 @@ python -m cortexa.evaluate.run_evaluation  \
         --modes eval,repro \
         --log_dir ./logs \
         --out_inference_file summary_inference.jsonl \
+        --num_workers_eval 4 \
         --dataset_name_or_path princeton-nlp/SWE-bench_Verified \
         --instance_id astropy__astropy-12907
 ```
@@ -149,6 +159,7 @@ python -m cortexa.evaluate.run_evaluation  \
         --modes eval \
         --log_dir ./logs \
         --out_inference_file summary_inference.jsonl \
+        --num_workers_eval 4 \
         --dataset_name_or_path princeton-nlp/SWE-bench_Verified \
         --instance_id astropy__astropy-12907 \
         --single_patch_eval 

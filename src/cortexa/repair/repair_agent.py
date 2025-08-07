@@ -263,7 +263,8 @@ def _run_slurm_job(instance_id, docker_image, command, hostname):
                          "--duration 2 "
                          "--prolog_command 'pip install filelock' "
                          f"--command '{command}'")
-
+    if not hostname:
+        raise ValueError('Hostname is required for SLURM job submission')
     # ssh back to a login node to launch more jobs
     client = paramiko.client.SSHClient()
     client.set_missing_host_key_policy(paramiko.AutoAddPolicy())

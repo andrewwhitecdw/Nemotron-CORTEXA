@@ -125,7 +125,8 @@ def parse_arguments():
     parser.add_argument('--log_dir', type=str, default='', 
                         help="Folder where results will be stored")
     parser.add_argument('--max_length', type=int, default=450, help="Embedding model chunk max length")
-    parser.add_argument('--target_set', type=str, default="verified", help="SWE-bench target set. Choices: lite, verified")
+    parser.add_argument('--dataset_name_or_path', type=str, default='princeton-nlp/SWE-bench_Verified', 
+                        help='Dataset name or path')
     parser.add_argument('--query_type', type=str, default="llmsummary", 
                         help="Use llmsummary (original) to employ the llm summaries (original issue descriptions) as query")
     parser.add_argument('--out_file_name', type=str, default='results.pickle', help='Name of the file to save the results')
@@ -133,7 +134,8 @@ def parse_arguments():
 
 if __name__ == '__main__':
     args = parse_arguments()
-    embedding_retrieval_results_file_path = f'{args.log_dir}/cortexa_{args.target_set}_{args.query_type}_ordered_files.pickle'
+    target_set = args.dataset_name_or_path.split('/')[-1]
+    embedding_retrieval_results_file_path = f'{args.log_dir}/cortexa_{target_set}_{args.query_type}_ordered_files.pickle'
     if not os.path.exists(embedding_retrieval_results_file_path):
         logging.error(f"Results of embedding retrieval not found at {embedding_retrieval_results_file_path}")
         exit(1)

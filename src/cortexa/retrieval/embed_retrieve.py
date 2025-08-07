@@ -167,7 +167,7 @@ def initialize_embedding_model(base_model = 'nvidia/NV-Embed-v2',
     tokenizer = AutoTokenizer.from_pretrained(base_model, trust_remote_code=True)
     return model, tokenizer          
 
-def main(dataset):
+def main(dataset, target_set):
     ordered_files_instances = {}
     if os.path.exists(f'{args.log_dir}/results_summary_chunk{args.max_length}.pickle'):
         ordered_files_instances = pickle.load(open(f'{args.log_dir}/results_summary_chunk{args.max_length}.pickle', 'rb'))
@@ -228,7 +228,7 @@ def main(dataset):
         
         write_pickle(pickle_file_path, data)
                 
-    write_pickle(f'{args.log_dir}/cortexa_{args.target_set}_{args.query_type}_ordered_files.pickle', ordered_files_instances)
+    write_pickle(f'{args.log_dir}/cortexa_{target_set}_{args.query_type}_ordered_files.pickle', ordered_files_instances)
         
  
 def parse_arguments():
@@ -242,8 +242,8 @@ def parse_arguments():
                         help="Folder where results will be stored")
     parser.add_argument('--batch_size', type=int, default=16, help="Batch size for encoder")
     parser.add_argument('--max_length', type=int, default=450, help="Embedding model chunk max length")
-    parser.add_argument('--target_set', type=str, default="verified", help="SWE-bench target set. Choices: lite, verified")
-    parser.add_argument('--dataset_name_or_path', type=str, default='', help='Dataset name or path')
+    parser.add_argument('--dataset_name_or_path', type=str, default='princeton-nlp/SWE-bench_Verified', 
+                        help='Dataset name or path')
     parser.add_argument('--query_type', type=str, default="llmsummary", 
                         help="Use llmsummary (original) to employ the llm summaries (original issue descriptions) as query")
     parser.add_argument('--instance_id', type=str, default='', 
@@ -257,15 +257,12 @@ if __name__ == '__main__':
     args = parse_arguments()
 
     os.makedirs(args.log_dir, exist_ok=True)
-    if args.dataset_name_or_path:
-        benchmark_tag = args.dataset_name_or_path
-    else:
-        if args.target_set == 'verified': benchmark_tag = 'princeton-nlp/SWE-bench_Verified'
-        else: benchmark_tag = 'princeton-nlp/SWE-bench_lite'
+    benchmark_tag = args.dataset_name_or_path
     dataset = load_dataset(benchmark_tag, split='test')
+    target_set = benchmark_tag.split('/')[-1]
 
     # load model with tokenizer
     model, tokenizer = initialize_embedding_model(model_name = args.model_name,
                                                   base_url = args.base_url,
                                                   )
-    main(dataset)
+    main(dataset, target_set)
